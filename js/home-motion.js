@@ -52,7 +52,7 @@
         };
 
         window.addEventListener("load", function () { pageLoaded = true; });
-        document.addEventListener("vx:ribbons-ready", function () { sceneReady = true; });
+        document.addEventListener("vx:hero-ready", function () { sceneReady = true; });
         maybeHide();
     } else {
         hideLoader();

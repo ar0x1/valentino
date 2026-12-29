@@ -1,6 +1,6 @@
 /*==================================================
     HOME PAGE MOTION (index.html only)
-    Loader, scroll progress, 3D ribbon hero layer,
+    Loader, scroll progress, 3D threads hero layer,
     hero drift and magnetic buttons.
     Loaded only on the home page.
 ==================================================*/
@@ -35,7 +35,7 @@ html.vx-loading .vx-slider {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: radial-gradient(circle at 70% 40%, #4a1a80 0%, #14052b 60%, #0a0218 100%);
+    background: radial-gradient(circle at 70% 40%, #2a2110 0%, #0A0A0A 60%, #000 100%);
     transition: opacity .8s ease, visibility .8s ease;
 }
 
@@ -94,52 +94,52 @@ html.vx-loading .vx-slider {
     pointer-events: none;
     transform-origin: 0 50%;
     transform: scaleX(0);
-    background: linear-gradient(90deg, #8a3ffc, #d4af37);
+    background: linear-gradient(90deg, #B38728, #FCF6BA);
 }
 
-/* ---------- 3D ribbon layer in the hero ---------- */
-.vx-ribbon-canvas {
+/* ---------- 3D threads layer in the hero ---------- */
+.vx-hero-canvas {
     position: absolute;
     inset: 0;
     z-index: 0;
     overflow: hidden;
     pointer-events: none;
-    background: #14052b;
+    background: #0A0A0A;
     opacity: 0;
     transition: opacity 1.2s ease;
 }
 
-.vx-ribbon-canvas canvas {
+.vx-hero-canvas canvas {
     display: block;
     width: 100%;
     height: 100%;
 }
 
 /* Once the 3D scene is running, the photo backgrounds give way to it
-   and the text sits over the ribbons. */
-.vx-ribbon-on .vx-ribbon-canvas {
+   and the text sits over the threads. */
+.vx-hero-on .vx-hero-canvas {
     opacity: 1;
 }
 
-.vx-ribbon-on .vx-slider {
+.vx-hero-on .vx-slider {
     position: relative;
     z-index: 1;
 }
 
-.vx-ribbon-on .vx-slide {
+.vx-hero-on .vx-slide {
     background-image: none !important;
     background-color: transparent;
 }
 
-.vx-ribbon-on .vx-slide::after {
+.vx-hero-on .vx-slide::after {
     display: none;
 }
 
-.vx-ribbon-on .vx-overlay {
+.vx-hero-on .vx-overlay {
     background: linear-gradient(90deg,
-        rgba(12, 4, 24, .55) 0%,
-        rgba(12, 4, 24, .18) 55%,
-        rgba(12, 4, 24, 0) 100%);
+        rgba(10, 10, 10, .6) 0%,
+        rgba(10, 10, 10, .2) 55%,
+        rgba(10, 10, 10, 0) 100%);
 }
 
 /* ---------- Hero text drifts up and fades as you scroll ---------- */
