@@ -211,3 +211,25 @@ html.vx-anim .vx-stagger-item.is-in {
         transition: none;
     }
 }
+
+/* ---------- Hero without the carousel script ----------
+   owl.carousel keeps the slider hidden until it loads, and the hero text
+   waits for owl's "active" slide to fade in. If jQuery or owl is slow or
+   blocked, show the first slide and its text straight away. When owl has
+   loaded (.owl-loaded), these rules no longer match and the normal
+   carousel and fade-in animation take over. */
+.vx-slider.owl-carousel:not(.owl-loaded) {
+    display: block;
+}
+
+.vx-slider:not(.owl-loaded) .vx-slide + .vx-slide {
+    display: none;
+}
+
+.vx-slider:not(.owl-loaded) .vx-subtitle,
+.vx-slider:not(.owl-loaded) .vx-content h1,
+.vx-slider:not(.owl-loaded) .vx-content p,
+.vx-slider:not(.owl-loaded) .vx-buttons {
+    opacity: 1;
+    transform: none;
+}
