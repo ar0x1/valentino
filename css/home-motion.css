@@ -1,0 +1,179 @@
+/*==================================================
+    HOME PAGE MOTION (index.html only)
+    Loader, scroll progress, 3D ribbon hero layer,
+    hero drift and magnetic buttons.
+    Loaded only on the home page.
+==================================================*/
+
+/* ---------- Opening loader ----------
+   Shown while the 3D hero and the page load. JS removes the
+   `vx-loading` class when ready. The animation at the end is a
+   fallback: if JS never runs, the loader and hero still appear. */
+html.vx-loading .vx-loader {
+    display: flex;
+    animation: vxLoaderFallback .6s 5s forwards;
+}
+
+html.vx-loading .vx-slider {
+    opacity: 0;
+    animation: vxHeroFallback .6s 5s forwards;
+}
+
+@keyframes vxLoaderFallback {
+    to { opacity: 0; visibility: hidden; }
+}
+
+@keyframes vxHeroFallback {
+    to { opacity: 1; }
+}
+
+.vx-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 70% 40%, #4a1a80 0%, #14052b 60%, #0a0218 100%);
+    transition: opacity .8s ease, visibility .8s ease;
+}
+
+.vx-loader.is-done {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.vx-loader-word {
+    font-family: Poppins, sans-serif;
+    font-weight: 600;
+    font-size: clamp(20px, 4vw, 40px);
+    letter-spacing: .5em;
+    color: #f5e6b8;
+    opacity: 0;
+    animation: vxLoadIn 1s .2s ease forwards;
+}
+
+.vx-loader-line {
+    width: 0;
+    height: 1px;
+    margin-top: 22px;
+    background: linear-gradient(90deg, transparent, #d4af37, transparent);
+    animation: vxLineGrow 1.6s .3s ease forwards;
+}
+
+.vx-loader-sub {
+    margin-top: 18px;
+    font-family: Poppins, sans-serif;
+    font-size: 11px;
+    letter-spacing: .4em;
+    text-transform: uppercase;
+    color: rgba(245, 230, 184, .75);
+    opacity: 0;
+    animation: vxLoadIn 1s .7s ease forwards;
+}
+
+@keyframes vxLoadIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes vxLineGrow {
+    to { width: min(320px, 70vw); }
+}
+
+/* ---------- Scroll progress bar ---------- */
+.vx-scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    z-index: 9998;
+    pointer-events: none;
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    background: linear-gradient(90deg, #8a3ffc, #d4af37);
+}
+
+/* ---------- 3D ribbon layer in the hero ---------- */
+.vx-ribbon-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: #14052b;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+}
+
+.vx-ribbon-canvas canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Once the 3D scene is running, the photo backgrounds give way to it
+   and the text sits over the ribbons. */
+.vx-ribbon-on .vx-ribbon-canvas {
+    opacity: 1;
+}
+
+.vx-ribbon-on .vx-slider {
+    position: relative;
+    z-index: 1;
+}
+
+.vx-ribbon-on .vx-slide {
+    background-image: none !important;
+    background-color: transparent;
+}
+
+.vx-ribbon-on .vx-slide::after {
+    display: none;
+}
+
+.vx-ribbon-on .vx-overlay {
+    background: linear-gradient(90deg,
+        rgba(12, 4, 24, .55) 0%,
+        rgba(12, 4, 24, .18) 55%,
+        rgba(12, 4, 24, 0) 100%);
+}
+
+/* ---------- Hero text drifts up and fades as you scroll ---------- */
+.vx-content {
+    transform: translate3d(0, calc(var(--vx-scroll, 0) * -90px), 0);
+    opacity: calc(1 - var(--vx-scroll, 0) * .7);
+    will-change: transform, opacity;
+}
+
+/* ---------- Magnetic buttons ----------
+   JS sets the `translate` property, which stacks with the
+   existing hover `transform` lift on the primary button. */
+.vx-buttons a {
+    transition: translate .35s ease, transform .3s ease, background .3s ease, color .3s ease;
+}
+
+/* ---------- Reduced motion: keep layout, drop movement ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .vx-loader,
+    html.vx-loading .vx-loader {
+        display: none !important;
+    }
+
+    html.vx-loading .vx-slider {
+        opacity: 1;
+        animation: none;
+    }
+
+    .vx-content {
+        transform: none;
+        opacity: 1;
+    }
+
+    .vx-buttons a {
+        transition: none;
+    }
+}

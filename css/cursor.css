@@ -1,0 +1,141 @@
+/*==================================================
+    CURSOR SET — "Living Aquarium"
+    Source: https://github.com/ar0x1/ar0x-assets/tree/main/cursor
+             (Cursors-4U.com — licensed CC BY-NC 4.0, see cursor/LICENSE.txt)
+
+    The original set ships as Windows .ani files. No browser accepts
+    .ani in CSS `cursor: url()`, and CSS cannot animate a cursor image.
+    Each .ani was split into 32x32 PNG frames (cursor/frames/<name>/NN.png)
+    with the hotspot preserved. The rules below show frame 00 as a static
+    fallback; js/cursor-anim.js rewrites the --vx-c-* variables on <html>
+    to cycle through the frames. Reduced-motion visitors keep frame 00.
+
+    Linked LAST in <head> (after every page stylesheet) so these rules win. Declarations are !important on purpose: the
+    page CSS has many class-level `cursor:pointer` rules that would otherwise
+    show the browser's default hand instead of the set. Every pointer state
+    used on the site is mapped to a cursor from the set; the rest are
+    available via data-vx-cursor.
+==================================================*/
+
+:root {
+    --vx-c-arrow:      url("../cursor/frames/arrow/00.png") 2 2, auto;
+    --vx-c-link:       url("../cursor/frames/link/00.png") 12 2, pointer;
+    --vx-c-text:       url("../cursor/frames/text/00.png") 16 16, text;
+    --vx-c-help:       url("../cursor/frames/help/00.png") 2 2, help;
+    --vx-c-busy:       url("../cursor/frames/busy/00.png") 7 5, wait;
+    --vx-c-progress:   url("../cursor/frames/working/00.png") 2 2, progress;
+    --vx-c-cross:      url("../cursor/frames/precision/00.png") 16 16, crosshair;
+    --vx-c-move:       url("../cursor/frames/move/00.png") 16 16, move;
+    --vx-c-grab:       url("../cursor/frames/move/00.png") 16 16, grab;
+    --vx-c-grabbing:   url("../cursor/frames/move/00.png") 16 16, grabbing;
+    --vx-c-unavail:    url("../cursor/frames/unavailable/00.png") 16 16, not-allowed;
+    --vx-c-ns:         url("../cursor/frames/ns-resize/00.png") 16 16, ns-resize;
+    --vx-c-ew:         url("../cursor/frames/ew-resize/00.png") 16 16, ew-resize;
+    --vx-c-nwse:       url("../cursor/frames/nwse-resize/00.png") 16 16, nwse-resize;
+    --vx-c-nesw:       url("../cursor/frames/nesw-resize/00.png") 16 16, nesw-resize;
+    --vx-c-alt:        url("../cursor/frames/alternate/00.png") 16 2, default;
+    --vx-c-pin:        url("../cursor/frames/pin/00.png") 12 2, pointer;
+    --vx-c-person:     url("../cursor/frames/person/00.png") 12 2, pointer;
+    --vx-c-handwriting:url("../cursor/frames/handwriting/00.png") 3 28, crosshair;
+}
+
+/* ---- 1. Base: everything starts as the set's arrow ---- */
+*,
+*::before,
+*::after {
+    cursor: var(--vx-c-arrow) !important;
+}
+
+/* ---- 2. Text entry: I-beam from the set ---- */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="search"],
+input[type="url"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"],
+input[type="month"],
+input[type="week"],
+input:not([type]),
+textarea,
+select[multiple],
+[contenteditable="true"],
+[contenteditable=""] {
+    cursor: var(--vx-c-text) !important;
+}
+
+/* ---- 3. Links & interactive controls: hand from the set ---- */
+a,
+area,
+button,
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"],
+input[type="file"],
+select,
+summary,
+option,
+[role="button"],
+[role="link"],
+[role="tab"],
+[role="checkbox"],
+[role="radio"],
+[role="switch"],
+[role="slider"],
+[role="option"],
+[onclick],
+.btn,
+.vx-gp-item,
+.vx-service-panel,
+.vx-collage-img,
+.vx-field select {
+    cursor: var(--vx-c-link) !important;
+}
+
+/* ---- 4. Drag states (gallery carousel) ---- */
+.vx-gc-stage {
+    cursor: var(--vx-c-grab) !important;
+}
+.vx-gc-stage.is-dragging {
+    cursor: var(--vx-c-grabbing) !important;
+}
+
+/* ---- 5. Disabled / unavailable ---- */
+:disabled,
+.disabled,
+[aria-disabled="true"] {
+    cursor: var(--vx-c-unavail) !important;
+}
+
+/* ---- 6. Loading states ---- */
+[aria-busy="true"],
+.is-loading,
+.vx-loading,
+.vx-c-busy {
+    cursor: var(--vx-c-busy) !important;
+}
+.vx-c-progress {
+    cursor: var(--vx-c-progress) !important;
+}
+
+/* ---- 7. Opt-in states (use data-vx-cursor="help" on any element) ---- */
+[data-vx-cursor="help"]        { cursor: var(--vx-c-help) !important; }
+[data-vx-cursor="crosshair"]   { cursor: var(--vx-c-cross) !important; }
+[data-vx-cursor="move"]        { cursor: var(--vx-c-move) !important; }
+[data-vx-cursor="grab"]        { cursor: var(--vx-c-grab) !important; }
+[data-vx-cursor="grabbing"]    { cursor: var(--vx-c-grabbing) !important; }
+[data-vx-cursor="not-allowed"]{ cursor: var(--vx-c-unavail) !important; }
+[data-vx-cursor="handwriting"] { cursor: var(--vx-c-handwriting) !important; }
+[data-vx-cursor="pin"]         { cursor: var(--vx-c-pin) !important; }
+[data-vx-cursor="person"]      { cursor: var(--vx-c-person) !important; }
+[data-vx-cursor="alternate"]   { cursor: var(--vx-c-alt) !important; }
+[data-vx-cursor="ns-resize"]   { cursor: var(--vx-c-ns) !important; }
+[data-vx-cursor="ew-resize"]   { cursor: var(--vx-c-ew) !important; }
+[data-vx-cursor="nwse-resize"] { cursor: var(--vx-c-nwse) !important; }
+[data-vx-cursor="nesw-resize"] { cursor: var(--vx-c-nesw) !important; }

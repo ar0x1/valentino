@@ -1852,67 +1852,6 @@ color:#0A0A0A;
     .vx-float-btn{ width:54px; height:54px; right:18px; bottom: 50px;}
     .vx-float-btn i{ font-size:26px; }
 }
-/*==================================================
-    CUSTOM ANIMATED CURSOR
-    (auto-disabled on touch devices via JS,
-    which removes the vx-has-cursor class)
-==================================================*/
-.vx-cursor-dot,
-.vx-cursor-ring{
-    position:fixed;
-    top:0;
-    left:0;
-    pointer-events:none;
-    border-radius:50%;
-    z-index:9999;
-    opacity:0;
-    transition:opacity .3s ease;
-}
-
-.vx-cursor-dot{
-    width:8px;
-    height:8px;
-    background:var(--vx-gold-gradient, var(--vx-purple));
-    transform:translate(-50%,-50%);
-}
-
-.vx-cursor-ring{
-    width:38px;
-    height:38px;
-    border:1.5px solid rgba(212,175,55,.6);
-    transform:translate(-50%,-50%);
-    transition:opacity .3s ease, width .25s ease, height .25s ease, background .25s ease, border-color .25s ease;
-}
-
-html.vx-has-cursor{ cursor:none; }
-html.vx-has-cursor a,
-html.vx-has-cursor button,
-html.vx-has-cursor .vx-service-panel,
-html.vx-has-cursor .vx-gp-item{ cursor:none; }
-
-html.vx-has-cursor .vx-cursor-dot,
-html.vx-has-cursor .vx-cursor-ring{
-    opacity:1;
-}
-
-/* Grow + fill the ring on interactive elements */
-html.vx-has-cursor .vx-cursor-ring.vx-cursor-hover{
-    width:64px;
-    height:64px;
-    background:rgba(212,175,55,.12);
-    border-color:var(--vx-purple);
-}
-
-html.vx-has-cursor .vx-cursor-dot.vx-cursor-hover{
-    opacity:0;
-}
-
-/* Never show the custom cursor on touch / coarse-pointer devices */
-@media (hover:none), (pointer:coarse){
-    .vx-cursor-dot,
-    .vx-cursor-ring{ display:none !important; }
-    html.vx-has-cursor{ cursor:auto; }
-}
 
 /*==================================================
     HOME PAGE UPDATES (client requested)

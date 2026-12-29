@@ -136,9 +136,26 @@
         gtag("config", "AW-18510125616");
     </script>
     <script src="js/ads-tracking.js" defer></script>
+    <!-- Cursor set (ar0x-assets Living Aquarium) — must stay last so it wins the cascade -->
+    <link href="css/cursor.css" rel="stylesheet">
+    <script src="js/cursor-anim.js" defer></script>
+    <link href="css/home-motion.css" rel="stylesheet">
+    <script>document.documentElement.classList.add("vx-loading");</script>
+    <script src="js/hero-ribbons.min.js" defer></script>
+    <script src="js/home-motion.js" defer></script>
 </head>
 
     <body>
+
+    <!-- Scroll progress bar -->
+    <div class="vx-scroll-progress" id="vxScrollProgress" aria-hidden="true"></div>
+
+    <!-- Opening loader (home page only) -->
+    <div class="vx-loader" id="vxLoader" aria-hidden="true">
+        <div class="vx-loader-word">VALENTINO</div>
+        <div class="vx-loader-line"></div>
+        <div class="vx-loader-sub">Luxury Unisex Salon • Ranchi</div>
+    </div>
         <!-- Nav Bar Start -->
         <div class="navbar navbar-expand-lg navbar-dark">
             <div class="container-fluid">
@@ -172,6 +189,8 @@
 ==========================-->
 <section class="vx-hero">
 
+    <!-- 3D ribbon scene (js/hero-ribbons.min.js) -->
+    <div class="vx-ribbon-canvas" data-ribbon-hero aria-hidden="true"></div>
     <div class="owl-carousel vx-slider">
 
         <!-- Slide 1 -->
@@ -693,9 +712,6 @@
 
         
 
-        <!-- Custom Animated Cursor (desktop / mouse devices only) -->
-        <div class="vx-cursor-dot" id="vxCursorDot"></div>
-        <div class="vx-cursor-ring" id="vxCursorRing"></div>
 
         <!-- JavaScript Libraries -->
         <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
