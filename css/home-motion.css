@@ -1,6 +1,6 @@
 /*==================================================
     HOME PAGE MOTION (index.html only)
-    Loader, scroll progress, 3D threads hero layer,
+    Loader, scroll progress, hero drift,
     hero drift and magnetic buttons.
     Loaded only on the home page.
 ==================================================*/
@@ -97,51 +97,6 @@ html.vx-loading .vx-slider {
     background: linear-gradient(90deg, #B38728, #FCF6BA);
 }
 
-/* ---------- 3D threads layer in the hero ---------- */
-.vx-hero-canvas {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    overflow: hidden;
-    pointer-events: none;
-    background: #0A0A0A;
-    opacity: 0;
-    transition: opacity 1.2s ease;
-}
-
-.vx-hero-canvas canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
-}
-
-/* Once the 3D scene is running, the photo backgrounds give way to it
-   and the text sits over the threads. */
-.vx-hero-on .vx-hero-canvas {
-    opacity: 1;
-}
-
-.vx-hero-on .vx-slider {
-    position: relative;
-    z-index: 1;
-}
-
-.vx-hero-on .vx-slide {
-    background-image: none !important;
-    background-color: transparent;
-}
-
-.vx-hero-on .vx-slide::after {
-    display: none;
-}
-
-.vx-hero-on .vx-overlay {
-    background: linear-gradient(90deg,
-        rgba(10, 10, 10, .6) 0%,
-        rgba(10, 10, 10, .2) 55%,
-        rgba(10, 10, 10, 0) 100%);
-}
-
 /* ---------- Hero text drifts up and fades as you scroll ---------- */
 .vx-content {
     transform: translate3d(0, calc(var(--vx-scroll, 0) * -90px), 0);
@@ -232,4 +187,136 @@ html.vx-anim .vx-stagger-item.is-in {
 .vx-slider:not(.owl-loaded) .vx-buttons {
     opacity: 1;
     transform: none;
+}
+
+
+/* ==========================================================
+   HOME DIRECTION: black lacquer and gold leaf
+   Gold is earned. It appears as the golden thread you draw
+   by scrolling, as foil on the headings, and as hairlines.
+   ========================================================== */
+
+/* The golden thread: one hairline down the left margin, drawn by scroll */
+.vx-thread {
+    position: fixed;
+    left: clamp(10px, 2.2vw, 34px);
+    top: 0;
+    width: 60px;
+    height: 100vh;
+    z-index: 40;
+    pointer-events: none;
+    overflow: visible;
+    filter: drop-shadow(0 0 5px rgba(179, 135, 39, .55));
+}
+
+.vx-thread path {
+    fill: none;
+    stroke: #C9A24A;
+    stroke-width: 1.4;
+    vector-effect: non-scaling-stroke;
+    stroke-linecap: round;
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+}
+
+@media (max-width: 991px) {
+    .vx-thread {
+        display: none;
+    }
+}
+
+/* Gold foil on section headings. The sheen crosses once as each heading arrives. */
+.vx-h2 {
+    background-image: none;
+}
+
+.vx-h2 .vx-word > span {
+    background-image: linear-gradient(100deg, #8A6A1C 0%, #FCF6BA 38%, #B38728 50%, #FBF5B7 62%, #8A6A1C 100%);
+    background-size: 260% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+html.vx-anim .vx-h2.is-in .vx-word > span {
+    animation: vxFoil 1.8s .9s cubic-bezier(.3, .6, .2, 1) both;
+}
+
+@keyframes vxFoil {
+    from { background-position: 100% 0; }
+    to   { background-position: 0% 0; }
+}
+
+/* Hairline that draws across each section's top edge as you reach it */
+.vx-about-preview,
+.vx-services-preview,
+.vx-founder,
+.vx-reviews,
+.vx-gallery-preview-section,
+.vx-brands {
+    position: relative;
+}
+
+.vx-about-preview::before,
+.vx-services-preview::before,
+.vx-founder::before,
+.vx-reviews::before,
+.vx-gallery-preview-section::before,
+.vx-brands::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 8%;
+    right: 8%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #B38728 30%, #FCF6BA 50%, #B38728 70%, transparent);
+    transform: scaleX(0);
+    transform-origin: 50% 50%;
+    pointer-events: none;
+}
+
+html.vx-anim .vx-seen::before {
+    transform: scaleX(1);
+    transition: transform 1.6s cubic-bezier(.2, .7, .1, 1);
+}
+
+/* Gilt frame and lacquer grain on the hero */
+.vx-hero::after {
+    content: "";
+    position: absolute;
+    inset: 18px;
+    border: 1px solid rgba(179, 135, 39, .38);
+    pointer-events: none;
+    z-index: 3;
+}
+
+.vx-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: .09;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .8  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Service panels: a gold edge appears on hover */
+.vx-service-panel {
+    transition: box-shadow .45s ease;
+}
+
+.vx-service-panel:hover {
+    box-shadow: inset 0 0 0 1px rgba(201, 162, 74, .9);
+}
+
+/* Reduced motion: the thread still shows the page's progress (it moves with
+   the scroll, not on its own), but nothing sweeps or draws in. */
+@media (prefers-reduced-motion: reduce) {
+    html.vx-anim .vx-h2.is-in .vx-word > span,
+    html.vx-anim .vx-seen::before {
+        animation: none;
+        transition: none;
+    }
 }

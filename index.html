@@ -141,7 +141,6 @@
     <script src="js/cursor-anim.js" defer></script>
     <link href="css/home-motion.css" rel="stylesheet">
     <script>document.documentElement.classList.add("vx-loading");</script>
-    <script src="js/hero-threads.min.js" defer></script>
     <script src="js/home-motion.js" defer></script>
 </head>
 
@@ -149,6 +148,11 @@
 
     <!-- Scroll progress bar -->
     <div class="vx-scroll-progress" id="vxScrollProgress" aria-hidden="true"></div>
+
+    <!-- The golden thread: draws down the page as you scroll (decorative) -->
+    <svg class="vx-thread" id="vxThread" viewBox="0 0 60 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M30 0 C 54 110, 6 220, 30 330 S 56 560, 30 670 S 4 860, 30 1000" pathLength="1"></path>
+    </svg>
 
     <!-- Opening loader (home page only) -->
     <div class="vx-loader" id="vxLoader" aria-hidden="true">
@@ -189,8 +193,6 @@
 ==========================-->
 <section class="vx-hero">
 
-    <!-- Web threads hero, black & gold (js/hero-threads.min.js) -->
-    <div class="vx-hero-canvas" data-web-threads aria-hidden="true"></div>
     <div class="owl-carousel vx-slider">
 
         <!-- Slide 1 -->

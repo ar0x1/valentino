@@ -38,13 +38,12 @@
     if (loader && !reduceMotion) {
         var startedAt = Date.now();
         var pageLoaded = document.readyState === "complete";
-        var sceneReady = false;
         var MIN_MS = 1400;
         var MAX_MS = 3500;
 
         var maybeHide = function () {
             var elapsed = Date.now() - startedAt;
-            if (pageLoaded && (sceneReady || elapsed >= MAX_MS) && elapsed >= MIN_MS) {
+            if (pageLoaded && elapsed >= MIN_MS) {
                 hideLoader();
             } else {
                 window.setTimeout(maybeHide, 120);
@@ -52,7 +51,6 @@
         };
 
         window.addEventListener("load", function () { pageLoaded = true; });
-        document.addEventListener("vx:hero-ready", function () { sceneReady = true; });
         maybeHide();
     } else {
         hideLoader();
@@ -67,6 +65,10 @@
         var p = max > 0 ? window.scrollY / max : 0;
         if (progress) {
             progress.style.transform = "scaleX(" + p.toFixed(4) + ")";
+        }
+        var thread = document.querySelector("#vxThread path");
+        if (thread) {
+            thread.style.strokeDashoffset = (1 - p).toFixed(4);
         }
         var heroP = Math.max(0, Math.min(1, window.scrollY / Math.max(window.innerHeight, 1)));
         root.style.setProperty("--vx-scroll", heroP.toFixed(4));
@@ -107,6 +109,15 @@
         }, { threshold: threshold || 0.2, rootMargin: "0px 0px -8% 0px" });
         targets.forEach(function (el) { io.observe(el); });
     }
+
+    /* Sections draw their gold hairline when they arrive */
+    var sections = document.querySelectorAll(
+        ".vx-about-preview, .vx-services-preview, .vx-founder, .vx-reviews, " +
+        ".vx-gallery-preview-section, .vx-brands"
+    );
+    revealOnce(Array.prototype.slice.call(sections), function (el) {
+        el.classList.add("vx-seen");
+    }, 0.25);
 
     /* ---------- 3. Headlines reveal word by word ----------
        Words are wrapped in spans; the text content and the line
