@@ -12,7 +12,7 @@
     display:flex;
     align-items:center;
     overflow:hidden;
-    background:#0B0B0B;
+    background:#180D1C;
     padding-top:120px;
 }
 
@@ -29,7 +29,7 @@
     position:absolute;
     inset:0;
     z-index:1;
-    background:linear-gradient(180deg, rgba(10,10,10,.75) 0%, rgba(10,10,10,.55) 45%, rgba(11,11,11,.96) 100%);
+    background:linear-gradient(180deg, rgba(22, 12, 26, .75) 0%, rgba(22, 12, 26, .55) 45%, rgba(24, 13, 28, .96) 100%);
 }
 
 .vx-hero-shape{
@@ -37,7 +37,7 @@
     z-index:1;
     border-radius:50%;
     pointer-events:none;
-    background:radial-gradient(circle, rgba(212,175,55,.22) 0%, rgba(212,175,55,0) 70%);
+    background:radial-gradient(circle, rgba(254, 182, 186, .22) 0%, rgba(254, 182, 186, 0) 70%);
     animation:vxDrift 10s ease-in-out infinite;
 }
 .vx-hero-shape-1{ width:260px; height:260px; top:-60px; left:6%; animation-duration:11s; }
@@ -109,7 +109,7 @@
     SERVICES SECTION WRAP
 ==================================================*/
 .vx-services-section{
-    background:#0b0b0b;
+    background:#180D1C;
     position:relative;
     padding:90px 0 110px;
     overflow:hidden;
@@ -121,7 +121,7 @@
     z-index:0;
     border-radius:50%;
     pointer-events:none;
-    background:radial-gradient(circle, rgba(212,175,55,.16) 0%, rgba(212,175,55,0) 70%);
+    background:radial-gradient(circle, rgba(254, 182, 186, .16) 0%, rgba(254, 182, 186, 0) 70%);
     animation:vxDrift 14s ease-in-out infinite;
 }
 .vx-svc-orb-1{ width:420px; height:420px; top:-120px; left:-140px; animation-duration:16s; }
@@ -143,7 +143,7 @@
     position:relative;
     display:flex;
     background:rgba(255,255,255,.03);
-    border:1px solid rgba(212,175,55,.3);
+    border:1px solid rgba(254, 182, 186, .3);
     border-radius:60px;
     padding:6px;
     backdrop-filter:blur(10px);
@@ -187,7 +187,7 @@
     height:calc(100% - 12px);
     background:var(--vx-gold-gradient, var(--vx-purple));
     border-radius:60px;
-    box-shadow:0 10px 30px rgba(212,175,55,.4);
+    box-shadow:0 10px 30px rgba(254, 182, 186, .4);
     transition:transform .5s cubic-bezier(.4,0,.2,1);
 }
 
@@ -212,7 +212,7 @@
 .vx-svc-search{
     width:100%;
     background:rgba(255,255,255,.03);
-    border:1px solid rgba(212,175,55,.25);
+    border:1px solid rgba(254, 182, 186, .25);
     border-radius:50px;
     padding:16px 26px 16px 50px;
     color:#fff;
@@ -224,8 +224,8 @@
 .vx-svc-search::placeholder{ color:var(--vx-text,#ececec); opacity:.45; }
 .vx-svc-search:focus{
     border-color:var(--vx-purple);
-    background:rgba(212,175,55,.06);
-    box-shadow:0 0 0 4px rgba(212,175,55,.1);
+    background:rgba(254, 182, 186, .06);
+    box-shadow:0 0 0 4px rgba(254, 182, 186, .1);
 }
 
 .vx-svc-search-icon{
@@ -260,9 +260,9 @@
     position:sticky;
     top:0;
     z-index:15;
-    background:rgba(11,11,11,.88);
+    background:rgba(24, 13, 28, .88);
     backdrop-filter:blur(14px);
-    border-bottom:1px solid rgba(212,175,55,.14);
+    border-bottom:1px solid rgba(254, 182, 186, .14);
     margin-bottom:70px;
     padding:16px 0;
 }
@@ -332,8 +332,8 @@
     width:62px;
     height:62px;
     border-radius:50%;
-    background:rgba(212,175,55,.12);
-    border:1px solid rgba(212,175,55,.4);
+    background:rgba(254, 182, 186, .12);
+    border:1px solid rgba(254, 182, 186, .4);
     display:flex;
     align-items:center;
     justify-content:center;
@@ -376,14 +376,14 @@
 
 .vx-menu-card{
     background:rgba(255,255,255,.025);
-    border:1px solid rgba(212,175,55,.14);
+    border:1px solid rgba(254, 182, 186, .14);
     border-radius:18px;
     padding:38px 42px;
     backdrop-filter:blur(8px);
     transition:border-color .4s ease, background .4s ease;
 }
 .vx-menu-card:hover{
-    border-color:rgba(212,175,55,.35);
+    border-color:rgba(254, 182, 186, .35);
     background:rgba(255,255,255,.035);
 }
 
@@ -518,7 +518,7 @@
     position:absolute;
     inset:0;
     z-index:1;
-    background:linear-gradient(180deg, rgba(10,10,10,.88) 0%, rgba(10,10,10,.72) 50%, rgba(10,10,10,.9) 100%);
+    background:linear-gradient(180deg, rgba(22, 12, 26, .88) 0%, rgba(22, 12, 26, .72) 50%, rgba(22, 12, 26, .9) 100%);
 }
 
 .vx-cta-particle{

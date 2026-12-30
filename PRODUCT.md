@@ -32,7 +32,7 @@ Visitors browse on mobile and desktop, then book by phone (+91 90064 45333 or +9
 
 ## Brand Commitments
 
-- Brand colours: black (#0A0A0A) and gold (#B38728, light #FCF6BA). Gold is the brand accent; these are binding.
+- Brand colours: Corinthian Pink (#FEB6BA) and purple (#A769A3), on a plum-black ground (#160C1A). Replaces the earlier black and gold. The user chose the full pink and purple theme; these are binding.
 - Brand fonts: Playfair Display (headings) and Poppins (body). Binding.
 - Brand name: "Valentino X Salon" (also "Valentino X Family Salon"). Logo lives in `img/`.
 - Tone: luxury made accessible, warm and confident, "family" language used for clients.

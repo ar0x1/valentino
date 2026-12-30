@@ -35,7 +35,7 @@ html.vx-loading .vx-slider {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: radial-gradient(circle at 70% 40%, #2a2110 0%, #0A0A0A 60%, #000 100%);
+    background: radial-gradient(circle at 70% 40%, #7A3F76 0%, #160C1A 60%, #06020A 100%);
     transition: opacity .8s ease, visibility .8s ease;
 }
 
@@ -50,7 +50,7 @@ html.vx-loading .vx-slider {
     font-weight: 600;
     font-size: clamp(20px, 4vw, 40px);
     letter-spacing: .5em;
-    color: #f5e6b8;
+    color: #FFD6D9;
     opacity: 0;
     animation: vxLoadIn 1s .2s ease forwards;
 }
@@ -59,7 +59,7 @@ html.vx-loading .vx-slider {
     width: 0;
     height: 1px;
     margin-top: 22px;
-    background: linear-gradient(90deg, transparent, #d4af37, transparent);
+    background: linear-gradient(90deg, transparent, #FEB6BA, transparent);
     animation: vxLineGrow 1.6s .3s ease forwards;
 }
 
@@ -69,7 +69,7 @@ html.vx-loading .vx-slider {
     font-size: 11px;
     letter-spacing: .4em;
     text-transform: uppercase;
-    color: rgba(245, 230, 184, .75);
+    color: rgba(255, 214, 217, .75);
     opacity: 0;
     animation: vxLoadIn 1s .7s ease forwards;
 }
@@ -94,7 +94,7 @@ html.vx-loading .vx-slider {
     pointer-events: none;
     transform-origin: 0 50%;
     transform: scaleX(0);
-    background: linear-gradient(90deg, #B38728, #FCF6BA);
+    background: linear-gradient(90deg, #A769A3, #FFD6D9);
 }
 
 /* ---------- Hero text drifts up and fades as you scroll ---------- */
@@ -206,12 +206,12 @@ html.vx-anim .vx-stagger-item.is-in {
     z-index: 40;
     pointer-events: none;
     overflow: visible;
-    filter: drop-shadow(0 0 5px rgba(179, 135, 39, .55));
+    filter: drop-shadow(0 0 5px rgba(167, 105, 163, .55));
 }
 
 .vx-thread path {
     fill: none;
-    stroke: #C9A24A;
+    stroke: #FEB6BA;
     stroke-width: 1.4;
     vector-effect: non-scaling-stroke;
     stroke-linecap: round;
@@ -231,7 +231,7 @@ html.vx-anim .vx-stagger-item.is-in {
 }
 
 .vx-h2 .vx-word > span {
-    color: #D9B45A;
+    color: #FEB6BA;
 }
 
 /* Hairline that draws across/* Hairline that draws across each section's top edge as you reach it */
@@ -256,7 +256,7 @@ html.vx-anim .vx-stagger-item.is-in {
     left: 8%;
     right: 8%;
     height: 1px;
-    background: linear-gradient(90deg, transparent, #B38728 30%, #FCF6BA 50%, #B38728 70%, transparent);
+    background: linear-gradient(90deg, transparent, #A769A3 30%, #FFD6D9 50%, #A769A3 70%, transparent);
     transform: scaleX(0);
     transform-origin: 50% 50%;
     pointer-events: none;
@@ -272,7 +272,7 @@ html.vx-anim .vx-seen::before {
     content: "";
     position: absolute;
     inset: 18px;
-    border: 1px solid rgba(179, 135, 39, .38);
+    border: 1px solid rgba(167, 105, 163, .38);
     pointer-events: none;
     z-index: 3;
 }
@@ -293,7 +293,7 @@ html.vx-anim .vx-seen::before {
 }
 
 .vx-service-panel:hover {
-    box-shadow: inset 0 0 0 1px rgba(201, 162, 74, .9);
+    box-shadow: inset 0 0 0 1px rgba(254, 182, 186, .9);
 }
 
 /* Reduced motion: the thread still shows the page's progress (it moves with
@@ -318,13 +318,13 @@ html.vx-anim .vx-seen::before {
 .vx-btn-pulse,
 .vx-collage-badge,
 .vx-founder-img {
-    box-shadow: 0 14px 30px rgba(0, 0, 0, .55) !important;
+    box-shadow: 0 14px 30px rgba(6, 2, 10, .55) !important;
 }
 
-/* Legible footer credit and nav tagline (WCAG AA on #0A0A0A) */
+/* Legible footer credit and nav tagline (WCAG AA on #160C1A) */
 .vx-footer-credit,
 .vx-footer-credit a {
-    color: #C9A54A !important;
+    color: #FEB6BA !important;
 }
 
 .navbar .navbar-brand.vx-navbar-logo .vx-brand-tag {

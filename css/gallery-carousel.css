@@ -4,9 +4,9 @@
 ==================================================*/
 
 .vx-gallery-page{
-    --gc-gold: #B38728;
-    --gc-gold-light: #FCF6BA;
-    --gc-gold-grad: linear-gradient(135deg,#FCF6BA 0%,#D4AF37 45%,#B38728 100%);
+    --gc-gold: #A769A3;
+    --gc-gold-light: #FFD6D9;
+    --gc-gold-grad: linear-gradient(135deg,#FFD6D9 0%,#FEB6BA 45%,#A769A3 100%);
     --cw: 176px;
     --ch: 264px;
     --stage-h: 400px;
@@ -14,7 +14,7 @@
     position: relative;
     width: 100%;
     overflow: hidden;
-    background: #0B0B0B;
+    background: #180D1C;
     color: #fff;
     padding: 130px 0 70px;
 }
@@ -25,7 +25,7 @@
     width:900px; height:900px;
     max-width:140vw;
     transform:translate(-50%,-50%);
-    background: radial-gradient(circle, rgba(179,135,40,.16) 0%, rgba(179,135,40,0) 62%);
+    background: radial-gradient(circle, rgba(167, 105, 163, .16) 0%, rgba(167, 105, 163, 0) 62%);
     pointer-events:none;
 }
 
@@ -47,7 +47,7 @@
 .vx-gc-sub{
     font-family:Poppins,sans-serif;
     font-size:14px;
-    color:#C9B896;
+    color:#FEB6BA;
     margin:0;
     opacity:.9;
 }
@@ -58,8 +58,8 @@
     width:100%;
     padding:34px 0;
     margin:-10px 0 -10px;
-    -webkit-mask-image: linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);
-            mask-image: linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg,transparent 0,#06020A 9%,#06020A 91%,transparent 100%);
+            mask-image: linear-gradient(90deg,transparent 0,#06020A 9%,#06020A 91%,transparent 100%);
 }
 .vx-gc-stage{
     position:relative;
@@ -75,7 +75,7 @@
     outline:none;
 }
 .vx-gc-stage.is-dragging{ cursor:grabbing; }
-.vx-gc-stage:focus-visible{ box-shadow:0 0 0 2px rgba(179,135,40,.55) inset; border-radius:18px; }
+.vx-gc-stage:focus-visible{ box-shadow:0 0 0 2px rgba(167, 105, 163, .55) inset; border-radius:18px; }
 
 .vx-gc-card{
     position:absolute;
@@ -84,16 +84,16 @@
     margin:calc(var(--ch) / -2) 0 0 calc(var(--cw) / -2);
     border-radius:20px;
     overflow:hidden;
-    background:#161616;
-    border:1px solid rgba(179,135,40,.22);
-    box-shadow:0 28px 55px -22px rgba(0,0,0,.85);
+    background:#29182D;
+    border:1px solid rgba(167, 105, 163, .22);
+    box-shadow:0 28px 55px -22px rgba(6, 2, 10, .85);
     will-change:transform,opacity;
     backface-visibility:hidden;
     transition:border-color .4s ease, box-shadow .4s ease;
 }
 .vx-gc-card.is-active{
-    border-color:rgba(212,175,55,.75);
-    box-shadow:0 30px 70px -22px rgba(0,0,0,.9), 0 0 38px -6px rgba(179,135,40,.45);
+    border-color:rgba(254, 182, 186, .75);
+    box-shadow:0 30px 70px -22px rgba(6, 2, 10, .9), 0 0 38px -6px rgba(167, 105, 163, .45);
 }
 .vx-gc-card img{
     position:absolute; inset:0;
@@ -104,13 +104,13 @@
 }
 .vx-gc-shade{
     position:absolute; inset:0;
-    background:#000;
+    background:#06020A;
     opacity:0;
     pointer-events:none;
 }
 .vx-gc-grad{
     position:absolute; inset:0;
-    background:linear-gradient(to top, rgba(0,0,0,.86) 0%, rgba(0,0,0,.2) 45%, transparent 100%);
+    background:linear-gradient(to top, rgba(6, 2, 10, .86) 0%, rgba(6, 2, 10, .2) 45%, transparent 100%);
     pointer-events:none;
 }
 .vx-gc-badge{
@@ -119,14 +119,14 @@
     padding:4px 11px;
     border-radius:999px;
     background:var(--gc-gold-grad);
-    color:#111;
+    color:#211325;
     font-family:Poppins,sans-serif;
     font-size:10px;
     font-weight:700;
     letter-spacing:1.6px;
     word-spacing:.35em;
     text-transform:uppercase;
-    box-shadow:0 4px 14px rgba(0,0,0,.35);
+    box-shadow:0 4px 14px rgba(6, 2, 10, .35);
 }
 .vx-gc-text{
     position:absolute;
@@ -142,7 +142,7 @@
     font-size:17px;
     line-height:1.2;
     margin-bottom:3px;
-    text-shadow:0 2px 8px rgba(0,0,0,.6);
+    text-shadow:0 2px 8px rgba(6, 2, 10, .6);
 }
 .vx-gc-text em{
     display:none;
@@ -166,8 +166,8 @@
     flex:0 0 auto;
     width:54px; height:54px;
     border-radius:50%;
-    border:1.5px solid rgba(212,175,55,.55);
-    background:rgba(20,20,20,.7);
+    border:1.5px solid rgba(254, 182, 186, .55);
+    background:rgba(38, 22, 42, .7);
     color:var(--gc-gold-light);
     font-size:15px;
     display:flex; align-items:center; justify-content:center;
@@ -179,9 +179,9 @@
 .vx-gc-btn:hover,
 .vx-gc-btn:focus-visible{
     background:var(--gc-gold-grad);
-    color:#111;
+    color:#211325;
     border-color:transparent;
-    box-shadow:0 8px 26px rgba(179,135,40,.45);
+    box-shadow:0 8px 26px rgba(167, 105, 163, .45);
     outline:none;
 }
 .vx-gc-btn:active{ transform:scale(.92); }
@@ -202,7 +202,7 @@
     font-family:Poppins,sans-serif;
     font-size:13px;
     letter-spacing:2px;
-    color:#8c7a55;
+    color:#A769A3;
     margin-bottom:4px;
 }
 .vx-gc-count b{
@@ -269,7 +269,7 @@
     border:1.5px solid transparent;
     border-radius:10px;
     overflow:hidden;
-    background:#151515;
+    background:#28172C;
     opacity:.45;
     cursor:pointer;
     transition:opacity .3s ease, transform .3s ease, border-color .3s ease;
@@ -278,11 +278,11 @@
 .vx-gc-thumb:hover{ opacity:.85; }
 .vx-gc-thumb.is-active{
     opacity:1;
-    border-color:#D4AF37;
+    border-color:#FEB6BA;
     transform:translateY(-4px) scale(1.08);
-    box-shadow:0 8px 20px rgba(179,135,40,.35);
+    box-shadow:0 8px 20px rgba(167, 105, 163, .35);
 }
-.vx-gc-thumb:focus-visible{ outline:2px solid #D4AF37; outline-offset:2px; opacity:1; }
+.vx-gc-thumb:focus-visible{ outline:2px solid #FEB6BA; outline-offset:2px; opacity:1; }
 
 /* ---------- Tablet ---------- */
 @media (min-width:640px){
@@ -337,11 +337,11 @@
 /* Cards: glass frame, no dark gradient */
 .vx-gc-card {
     border: 1px solid rgba(255,255,255,.28);
-    box-shadow: 0 24px 50px -20px rgba(0,0,0,.85), inset 0 0 0 1px rgba(255,255,255,.06);
+    box-shadow: 0 24px 50px -20px rgba(6, 2, 10, .85), inset 0 0 0 1px rgba(255,255,255,.06);
 }
 .vx-gc-card.is-active {
     border-color: rgba(255,255,255,.55);
-    box-shadow: 0 30px 70px -22px rgba(0,0,0,.9), 0 0 40px -8px rgba(212,175,55,.35);
+    box-shadow: 0 30px 70px -22px rgba(6, 2, 10, .9), 0 0 40px -8px rgba(254, 182, 186, .35);
 }
 
 /* Glass arrows pinned to the sides of the stage */
@@ -359,14 +359,14 @@
     border: 1px solid rgba(255,255,255,.35);
     -webkit-backdrop-filter: blur(14px) saturate(160%);
             backdrop-filter: blur(14px) saturate(160%);
-    box-shadow: 0 8px 24px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.35);
+    box-shadow: 0 8px 24px rgba(6, 2, 10, .35), inset 0 1px 0 rgba(255,255,255,.35);
     pointer-events: auto;
 }
 #vxGcPrev { left: max(16px, 4vw); }
 #vxGcNext { right: max(16px, 4vw); }
 .vx-gc-btn:hover, .vx-gc-btn:focus-visible {
     background: rgba(255,255,255,.22); color: #fff; border-color: rgba(255,255,255,.6);
-    box-shadow: 0 10px 30px rgba(0,0,0,.4), 0 0 22px rgba(212,175,55,.35), inset 0 1px 0 rgba(255,255,255,.5);
+    box-shadow: 0 10px 30px rgba(6, 2, 10, .4), 0 0 22px rgba(254, 182, 186, .35), inset 0 1px 0 rgba(255,255,255,.5);
 }
 
 /* Mobile: bigger cards (neighbours still peek in as a small preview) */
