@@ -30,6 +30,7 @@ No 3D. The brief dropped the Three.js ribbon.
 - Headlines split into words and rise in a stagger, once.
 - Counters count on first view. The brand marquee runs continuously.
 - Service panels open on hover and focus.
+- Cinematic scroll (GSAP and ScrollTrigger, `js/home-cinematic.js`, vendored in `lib/gsap/`): the hero photograph pushes in as you leave it; the three about photographs travel at different speeds; the services section pins while its panels rise into place one by one; the founder card pins while the quote lights word by word; gallery photographs settle from a close crop. Desktop gets the pins. Phones get the same ideas without pins. Reduced motion gets none of it.
 - Reduced motion: static. The frame is drawn at once. No parallax, no marquee, no sweeps.
 
 ## Anti-references
