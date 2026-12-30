@@ -306,27 +306,6 @@ html.vx-anim .vx-seen::before {
     }
 }
 
-/* Gilded Trousseau: the zari thread is the hero frame when WebGL runs.
-   Without it, the CSS gilt frame above stays. */
-.vx-zari {
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    pointer-events: none;
-}
-
-.vx-zari-canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    display: block;
-}
-
-html.vx-zari-on .vx-hero::after {
-    display: none;
-}
-
 /* Keep the words above the thread and the photograph */
 .vx-hero .vx-content {
     position: relative;

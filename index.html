@@ -140,9 +140,9 @@
     <link href="css/cursor.css" rel="stylesheet">
     <script src="js/cursor-anim.js" defer></script>
     <link href="css/home-motion.css" rel="stylesheet">
+    <link href="css/home-gilded.css" rel="stylesheet">
     <script>document.documentElement.classList.add("vx-loading");</script>
     <script src="js/home-motion.js" defer></script>
-    <script src="js/zari-scene.min.js" defer></script>
 </head>
 
     <body>
@@ -194,8 +194,11 @@
 ==========================-->
 <section class="vx-hero">
 
-    <!-- Zari thread: a 3D gold ribbon around the hero (decorative; every word below is HTML) -->
-    <div class="vx-zari" data-zari aria-hidden="true"></div>
+    <!-- Stitched frame: a gold thread sews itself around the hero, with the stitches following it (decorative) -->
+    <svg class="vx-stitch" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <rect class="vx-stitch-thread" x="40" y="112" width="920" height="790" pathLength="1"></rect>
+        <rect class="vx-stitch-dash" x="40" y="112" width="920" height="790" pathLength="1"></rect>
+    </svg>
 
     <div class="owl-carousel vx-slider">
 
