@@ -225,31 +225,16 @@ html.vx-anim .vx-stagger-item.is-in {
     }
 }
 
-/* Gold foil on section headings. The sheen crosses once as each heading arrives. */
+/* Gold leaf on section headings: a solid gold fill (no gradient text). */
 .vx-h2 {
     background-image: none;
 }
 
 .vx-h2 .vx-word > span {
-    background-image: linear-gradient(100deg, #8A6A1C 0%, #FCF6BA 38%, #B38728 50%, #FBF5B7 62%, #8A6A1C 100%);
-    background-size: 260% 100%;
-    background-position: 100% 0;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
+    color: #D9B45A;
 }
 
-html.vx-anim .vx-h2.is-in .vx-word > span {
-    animation: vxFoil 1.8s .9s cubic-bezier(.3, .6, .2, 1) both;
-}
-
-@keyframes vxFoil {
-    from { background-position: 100% 0; }
-    to   { background-position: 0% 0; }
-}
-
-/* Hairline that draws across each section's top edge as you reach it */
+/* Hairline that draws across/* Hairline that draws across each section's top edge as you reach it */
 .vx-about-preview,
 .vx-services-preview,
 .vx-founder,
@@ -319,4 +304,51 @@ html.vx-anim .vx-seen::before {
         animation: none;
         transition: none;
     }
+}
+
+/* Gilded Trousseau: the zari thread is the hero frame when WebGL runs.
+   Without it, the CSS gilt frame above stays. */
+.vx-zari {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.vx-zari-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+html.vx-zari-on .vx-hero::after {
+    display: none;
+}
+
+/* Keep the words above the thread and the photograph */
+.vx-hero .vx-content {
+    position: relative;
+    z-index: 4;
+}
+
+/* Gilded Trousseau: neutral elevation instead of coloured glows on the dark ground */
+.vx-btn-primary,
+.vx-btn-primary:hover,
+.vx-btn-pulse,
+.vx-collage-badge,
+.vx-founder-img {
+    box-shadow: 0 14px 30px rgba(0, 0, 0, .55) !important;
+}
+
+/* Legible footer credit and nav tagline (WCAG AA on #0A0A0A) */
+.vx-footer-credit,
+.vx-footer-credit a {
+    color: #C9A54A !important;
+}
+
+.navbar .navbar-brand.vx-navbar-logo .vx-brand-tag {
+    font-size: 11px !important;
+    letter-spacing: 1.6px !important;
 }
