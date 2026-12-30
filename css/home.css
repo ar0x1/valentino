@@ -1204,3 +1204,14 @@
         opacity: 1;
     }
 }
+
+/* Phones: the storefront slide shows the whole wordmark. Cover crops the
+   sign on a 390px screen, so the photo is fitted to width and sits
+   lower in the frame, below the header. Other slides keep their crop. */
+@media (max-width: 767px) {
+    .vx-hm-slide__media img[src="img/hero1.webp"] {
+        object-fit: contain;
+        object-position: 50% 30%;
+        background-color: var(--vx-crystal);
+    }
+}
