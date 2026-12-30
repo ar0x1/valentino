@@ -8,7 +8,7 @@
    Desktop gets the pinned sequences. Phones get the same ideas, lighter and
    without pins. Reduced-motion visitors get none of this; the page is static
    and fully readable. If GSAP fails to load, nothing here runs.
-   Loaded after lib/gsap/*.min.js and js/home-motion.js.
+   Loaded after lib/gsap/*.min.js and the foundation scripts (js/foundation/).
    ========================================= */
 (function () {
     "use strict";

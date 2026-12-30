@@ -1,0 +1,602 @@
+/* =========================================================
+   VALENTINO X · SHELL
+   Header, desktop navigation, full-screen menu, booking bar,
+   footer, scroll progress, opening loader.
+   Depends on tokens.css, base.css and components.css.
+   Class names use the vx-hd-, vx-mn-, vx-bb-, vx-ft- prefixes so
+   they cannot collide with the legacy page styles.
+   ========================================================= */
+
+/* ---------- Scroll progress: a 2px bone line under the top edge ---------- */
+.vx-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: var(--vx-z-progress);
+    height: 2px;
+    pointer-events: none;
+}
+
+.vx-progress::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--vx-bone);
+    transform-origin: 0 50%;
+    transform: scaleX(var(--vx-progress, 0));
+}
+
+/* ---------- Header ---------- */
+.vx-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: var(--vx-z-header);
+    height: var(--vx-header-h);
+    border-bottom: 1px solid transparent;
+    transition: background-color var(--vx-dur-base) var(--vx-ease-out),
+        border-color var(--vx-dur-base) var(--vx-ease-out);
+}
+
+.vx-header.is-scrolled {
+    background: var(--vx-scrim);
+    border-bottom-color: var(--vx-hairline);
+}
+
+.vx-header__inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: var(--vx-space-5);
+    padding-inline: 20px;
+}
+
+@media (min-width: 768px) {
+    .vx-header__inner {
+        padding-inline: 40px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .vx-header__inner {
+        padding-inline: var(--vx-margin);
+    }
+}
+
+.vx-hd-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    color: var(--vx-bone);
+}
+
+.vx-hd-brand__logo {
+    width: 40px;
+    height: 40px;
+    flex: none;
+}
+
+.vx-hd-brand__text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.vx-hd-brand__name {
+    font-family: var(--vx-font-display);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--vx-bone);
+}
+
+.vx-hd-brand__name i {
+    font-style: italic;
+    font-weight: 500;
+}
+
+.vx-hd-brand__tag {
+    margin-top: 4px;
+    font-size: 0.5625rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--vx-mist);
+}
+
+@media (min-width: 480px) {
+    .vx-hd-brand__logo {
+        width: 48px;
+        height: 48px;
+    }
+
+    .vx-hd-brand__name {
+        font-size: 1.125rem;
+        letter-spacing: 0.1em;
+    }
+}
+
+/* Desktop navigation */
+.vx-hd-nav {
+    display: none;
+    margin-left: auto;
+}
+
+.vx-hd-nav__list {
+    display: flex;
+    gap: var(--vx-space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.vx-hd-nav__link {
+    position: relative;
+    display: inline-block;
+    padding-block: 8px;
+    font-size: var(--vx-fs-small);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--vx-mist);
+    transition: color var(--vx-dur-fast) var(--vx-ease-out);
+}
+
+.vx-hd-nav__link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--vx-bone);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--vx-dur-fast) var(--vx-ease-out);
+}
+
+.vx-hd-nav__link:hover,
+.vx-hd-nav__link[aria-current="page"] {
+    color: var(--vx-bone);
+}
+
+.vx-hd-nav__link:hover::after,
+.vx-hd-nav__link[aria-current="page"]::after {
+    transform: scaleX(1);
+}
+
+.vx-hd-cta {
+    display: none;
+}
+
+@media (min-width: 1024px) {
+    .vx-hd-nav {
+        display: block;
+    }
+
+    .vx-hd-cta {
+        display: inline-flex;
+        min-height: 44px;
+        padding: 12px 24px;
+    }
+}
+
+/* Menu toggle: two bars that become a cross */
+.vx-hd-toggle {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    margin-left: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--vx-bone);
+}
+
+.vx-hd-toggle__bars {
+    position: relative;
+    width: 26px;
+    height: 12px;
+    display: block;
+}
+
+.vx-hd-toggle__bars > span {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: currentColor;
+    transition: transform var(--vx-dur-base) var(--vx-ease-out);
+}
+
+.vx-hd-toggle__bars > span:first-child {
+    top: 0;
+}
+
+.vx-hd-toggle__bars > span:last-child {
+    top: 11px;
+}
+
+.vx-menu-open .vx-hd-toggle__bars > span:first-child {
+    transform: translate(0, 5.5px) rotate(45deg);
+}
+
+.vx-menu-open .vx-hd-toggle__bars > span:last-child {
+    transform: translate(0, -5.5px) rotate(-45deg);
+}
+
+@media (min-width: 1024px) {
+    .vx-hd-toggle {
+        display: none;
+    }
+}
+
+/* ---------- Full-screen menu (phone and tablet) ---------- */
+.vx-mn {
+    position: fixed;
+    inset: 0;
+    z-index: var(--vx-z-menu);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: calc(var(--vx-header-h) + 24px) 20px 32px;
+    background: var(--vx-crystal);
+    opacity: 0;
+    visibility: hidden;
+    overflow-y: auto;
+    transition: opacity var(--vx-dur-base) var(--vx-ease-out),
+        visibility 0s linear var(--vx-dur-base);
+}
+
+.vx-menu-open .vx-mn {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+}
+
+.vx-mn__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.vx-mn__link {
+    display: block;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--vx-hairline);
+    font-family: var(--vx-font-display);
+    font-size: clamp(2.25rem, 9vw, 3.5rem);
+    line-height: 1.1;
+    color: var(--vx-bone);
+    opacity: 0;
+    transform: translate(0, 16px);
+    transition: opacity var(--vx-dur-base) var(--vx-ease-out),
+        transform var(--vx-dur-base) var(--vx-ease-out);
+    transition-delay: 0ms;
+}
+
+.vx-menu-open .vx-mn__link {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(120ms + var(--i, 0) * 70ms);
+}
+
+.vx-mn__link[aria-current="page"] {
+    color: var(--vx-mist);
+}
+
+.vx-mn__actions {
+    display: grid;
+    gap: var(--vx-space-3);
+    margin-top: var(--vx-space-6);
+}
+
+.vx-mn__actions .vx-button {
+    width: 100%;
+}
+
+.vx-mn__tag {
+    margin: var(--vx-space-6) 0 0;
+    font-size: 0.6875rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--vx-ash);
+}
+
+@media (min-width: 1024px) {
+    .vx-mn {
+        display: none;
+    }
+}
+
+html.vx-menu-open {
+    overflow: hidden;
+}
+
+/* ---------- Booking bar (phone and tablet, sticky bottom) ---------- */
+.vx-bb {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: var(--vx-z-bar);
+    height: var(--vx-bar-h);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--vx-crystal);
+    border-top: 1px solid var(--vx-hairline);
+    transform: translate(0, 0);
+    transition: transform var(--vx-dur-base) var(--vx-ease-out);
+}
+
+.vx-bb.is-hidden {
+    transform: translate(0, 100%);
+}
+
+.vx-bb .vx-button {
+    min-height: var(--vx-bar-h);
+    padding: 0 12px;
+    border: 0;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+}
+
+.vx-bb .vx-button--secondary {
+    border-left: 1px solid var(--vx-hairline);
+}
+
+@media (min-width: 1024px) {
+    .vx-bb {
+        display: none;
+    }
+}
+
+/* Keep the WhatsApp button above the booking bar on small screens */
+@media (max-width: 1023px) {
+    .vx-wa-btn {
+        bottom: calc(var(--vx-bar-h) + 16px);
+    }
+}
+
+/* ---------- Footer ---------- */
+.vx-ft {
+    padding-top: var(--vx-space-9);
+    border-top: 1px solid var(--vx-hairline);
+    background: var(--vx-crystal);
+    color: var(--vx-mist);
+}
+
+.vx-ft__grid {
+    display: grid;
+    gap: var(--vx-space-7);
+    grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+    .vx-ft__grid {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--vx-space-8) var(--vx-gutter);
+    }
+}
+
+@media (min-width: 1024px) {
+    .vx-ft__grid {
+        grid-template-columns: 1.2fr 0.9fr 1.3fr 1.2fr;
+    }
+}
+
+.vx-ft__logo {
+    width: 72px;
+    height: 72px;
+    margin-bottom: var(--vx-space-5);
+}
+
+.vx-ft__tag {
+    max-width: 34ch;
+    margin: 0 0 var(--vx-space-5);
+    color: var(--vx-mist);
+}
+
+.vx-ft__social {
+    display: flex;
+    gap: var(--vx-space-3);
+}
+
+.vx-ft__social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--vx-hairline-strong);
+    color: var(--vx-bone);
+    transition: background-color var(--vx-dur-fast) var(--vx-ease-out), color var(--vx-dur-fast) var(--vx-ease-out);
+}
+
+.vx-ft__social a:hover,
+.vx-ft__social a:focus-visible {
+    background: var(--vx-bone);
+    color: var(--vx-crystal);
+}
+
+.vx-ft__heading {
+    margin: 0 0 var(--vx-space-4);
+    font-family: var(--vx-font-ui);
+    font-size: var(--vx-fs-eyebrow);
+    font-weight: 500;
+    letter-spacing: var(--vx-track-eyebrow);
+    text-transform: uppercase;
+    color: var(--vx-ash);
+}
+
+.vx-ft__links a {
+    display: block;
+    padding: 6px 0;
+    color: var(--vx-mist);
+    transition: color var(--vx-dur-fast) var(--vx-ease-out);
+}
+
+.vx-ft__links a:hover,
+.vx-ft__links a:focus-visible {
+    color: var(--vx-bone);
+}
+
+.vx-ft__contact p {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    max-width: none;
+    margin: 0 0 var(--vx-space-3);
+}
+
+.vx-ft__contact i {
+    flex: none;
+    width: 16px;
+    margin-top: 6px;
+    color: var(--vx-ash);
+}
+
+.vx-ft__contact a {
+    color: var(--vx-bone);
+    text-decoration: underline;
+    text-decoration-color: var(--vx-hairline-strong);
+    text-underline-offset: 4px;
+}
+
+.vx-ft__map iframe {
+    display: block;
+    width: 100%;
+    height: 180px;
+    border: 0;
+    filter: grayscale(1) contrast(1.05);
+}
+
+.vx-ft__maplink {
+    display: inline-block;
+    margin-top: var(--vx-space-3);
+    color: var(--vx-bone);
+}
+
+.vx-ft__base {
+    margin-top: var(--vx-space-8);
+    padding-block: var(--vx-space-5);
+    border-top: 1px solid var(--vx-hairline);
+    font-size: var(--vx-fs-small);
+    color: var(--vx-ash);
+}
+
+.vx-ft__base .vx-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.vx-ft__base p {
+    margin: 0;
+    max-width: none;
+}
+
+.vx-ft__credit a {
+    color: var(--vx-mist);
+    text-decoration: underline;
+    text-decoration-color: var(--vx-hairline-strong);
+    text-underline-offset: 3px;
+}
+
+.vx-ft__credit a:hover,
+.vx-ft__credit a:focus-visible {
+    color: var(--vx-bone);
+}
+
+/* ---------- Opening loader (home only) ---------- */
+.vx-loader {
+    position: fixed;
+    inset: 0;
+    z-index: var(--vx-z-loader);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--vx-space-5);
+    padding: 24px;
+    background: var(--vx-crystal);
+    transition: transform var(--vx-dur-base) var(--vx-ease-inout);
+}
+
+.vx-loader.is-done {
+    transform: translate(0, -100%);
+}
+
+.vx-loader-word {
+    font-family: var(--vx-font-display);
+    font-size: clamp(2.25rem, 1rem + 5vw, 5rem);
+    letter-spacing: 0.3em;
+    text-indent: 0.3em;
+    color: var(--vx-bone);
+    animation: vx-loader-in var(--vx-dur-slow) var(--vx-ease-out) both;
+}
+
+.vx-loader-line {
+    width: min(240px, 50vw);
+    height: 1px;
+    background: var(--vx-hairline-strong);
+    transform-origin: left center;
+    animation: vx-draw var(--vx-dur-slow) var(--vx-ease-out) 0.2s both;
+}
+
+.vx-loader-sub {
+    font-size: var(--vx-fs-eyebrow);
+    letter-spacing: var(--vx-track-eyebrow);
+    text-transform: uppercase;
+    color: var(--vx-mist);
+    animation: vx-loader-in var(--vx-dur-base) var(--vx-ease-out) 0.5s both;
+}
+
+@keyframes vx-draw {
+    from {
+        transform: scaleX(0);
+    }
+}
+
+@keyframes vx-loader-in {
+    from {
+        opacity: 0;
+        transform: translate(0, 12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vx-loader-word,
+    .vx-loader-line,
+    .vx-loader-sub,
+    .vx-loader {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ---------- Shell: reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .vx-header,
+    .vx-hd-nav__link,
+    .vx-hd-nav__link::after,
+    .vx-hd-toggle__bars > span,
+    .vx-mn,
+    .vx-mn__link,
+    .vx-bb,
+    .vx-ft__social a,
+    .vx-ft__links a,
+    .vx-progress::before {
+        transition: none !important;
+    }
+}

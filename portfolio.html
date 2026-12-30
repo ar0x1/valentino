@@ -53,22 +53,17 @@
         <link rel="preconnect" href="https://cdnjs.cloudflare.com">
         <link rel="preconnect" href="https://code.jquery.com">
         <!-- Google Font -->
-        <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-
         <!-- CSS Libraries -->
         <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet">
         <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
-        <link href="lib/animate/animate.min.css" rel="stylesheet">
-        <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
-        <link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet">
 
         <!-- Template Stylesheet -->
         <link href="css/style.css" rel="stylesheet">
         <link href="css/portfolio.css" rel="stylesheet">
         <link href="css/gallery-carousel.css" rel="stylesheet">
 
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        
+        
         <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
         <!-- Mobile fixes (keep LAST) -->
         <link href="css/mobile.css" rel="stylesheet">
@@ -103,41 +98,65 @@
     </script>
     <script src="js/ads-tracking.js" defer></script>
     <!-- Cursor set (ar0x-assets Living Aquarium) — must stay last so it wins the cascade -->
-    <link href="css/cursor.css" rel="stylesheet">
-    <script src="js/cursor-anim.js" defer></script>
     <link href="css/whatsapp-button.css" rel="stylesheet">
-    <link href="css/theme-effects.css" rel="stylesheet">
+        <script>document.documentElement.classList.add("vx-js");</script>
+    <link href="css/foundation/tokens.css" rel="stylesheet">
+    <link href="css/foundation/base.css" rel="stylesheet">
+    <link href="css/foundation/components.css" rel="stylesheet">
+    <link href="css/foundation/shell.css" rel="stylesheet">
+    <link href="css/foundation/motion.css" rel="stylesheet">
 </head>
 
     <body>
 
 
-    <!-- Nav Bar Start -->
-    <div class="navbar navbar-expand-lg navbar-dark">
-        <div class="container-fluid">
-            <a href="index.html" class="navbar-brand vx-navbar-logo" aria-label="Valentino X Salon - Home">
-                <img src="img/logo-cropped.webp" alt="Valentino X Salon logo" class="vx-nav-logo-img" width="56" height="56">
-                <span class="vx-brand-text">
-                    <span class="vx-brand-name">Valentino <i>X</i> Salon</span>
-                    <span class="vx-brand-tag">Hair &middot; Beauty &middot; Makeup &middot; Nails</span>
-                </span>
-            </a>
-            <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
-                <div class="navbar-nav ml-auto">
-                    <a href="index.html" class="nav-item nav-link">Home</a>
-                    <a href="about.html" class="nav-item nav-link">About</a>
-                    <a href="service.html" class="nav-item nav-link">Service</a>
-                    <a href="portfolio.html" class="nav-item nav-link active">Gallery</a>
-                    <a href="contact.html" class="nav-item nav-link">Contact</a>
-                </div>
-            </div>
+    <!-- vx:shell:header -->
+<a class="vx-skip" href="#vx-main">Skip to content</a>
+<div class="vx-progress" data-vx-progress aria-hidden="true"></div>
+<header class="vx-header" data-vx-header>
+    <div class="vx-header__inner">
+        <a class="vx-hd-brand" href="index.html" aria-label="Valentino X Salon - Home">
+            <img class="vx-hd-brand__logo" src="img/logo-cropped.webp" alt="" width="48" height="48">
+            <span class="vx-hd-brand__text">
+                <span class="vx-hd-brand__name">Valentino <i>X</i> Salon</span>
+                <span class="vx-hd-brand__tag">Hair &middot; Beauty &middot; Makeup &middot; Nails</span>
+            </span>
+        </a>
+        <nav class="vx-hd-nav" aria-label="Main">
+            <ul class="vx-hd-nav__list">
+                <li><a class="vx-hd-nav__link" href="index.html">Home</a></li>
+                <li><a class="vx-hd-nav__link" href="about.html">About</a></li>
+                <li><a class="vx-hd-nav__link" href="service.html">Service</a></li>
+                <li><a class="vx-hd-nav__link" href="portfolio.html" aria-current="page">Gallery</a></li>
+                <li><a class="vx-hd-nav__link" href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <a class="vx-button vx-button--primary vx-hd-cta" href="https://wa.me/919006445333?text=Hi%20Valentino%20X%20Salon%2C%20I%20want%20to%20book%20an%20appointment" target="_blank" rel="noopener" data-vx-magnetic>Book Appointment</a>
+        <button class="vx-hd-toggle" type="button" aria-expanded="false" aria-controls="vx-menu" aria-label="Open menu" data-vx-menu-toggle>
+            <span class="vx-hd-toggle__bars" aria-hidden="true"><span></span><span></span></span>
+        </button>
+    </div>
+</header>
+<div class="vx-mn" id="vx-menu" data-vx-menu inert>
+    <div>
+        <nav aria-label="Mobile">
+            <ul class="vx-mn__list">
+                <li><a class="vx-mn__link" href="index.html" style="--i: 0">Home</a></li>
+                <li><a class="vx-mn__link" href="about.html" style="--i: 1">About</a></li>
+                <li><a class="vx-mn__link" href="service.html" style="--i: 2">Service</a></li>
+                <li><a class="vx-mn__link" href="portfolio.html" aria-current="page" style="--i: 3">Gallery</a></li>
+                <li><a class="vx-mn__link" href="contact.html" style="--i: 4">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="vx-mn__actions">
+            <a class="vx-button vx-button--primary" href="https://wa.me/919006445333?text=Hi%20Valentino%20X%20Salon%2C%20I%20want%20to%20book%20an%20appointment" target="_blank" rel="noopener">Book Appointment</a>
+            <a class="vx-button vx-button--secondary" href="tel:+919006445333">Call Us</a>
         </div>
     </div>
-    <!-- Nav Bar End -->
+    <p class="vx-mn__tag">Hair &middot; Beauty &middot; Makeup &middot; Nails</p>
+</div>
+<span class="vx-anchor" id="vx-main"></span>
+<!-- /vx:shell:header -->
 
 
 <!-- =========================================================
@@ -341,25 +360,26 @@
 <!--=========================================================
     FOOTER
 ==========================================================-->
-<footer class="vx-footer">
-    <div class="container">
-        <div class="row">
+<!-- vx:shell:footer -->
+<footer class="vx-ft" id="vx-footer">
+    <div class="vx-container">
+        <div class="vx-ft__grid">
 
-            <div class="col-lg-3 col-md-6 vx-reveal">
-                <img src="img/logo-cropped.webp" alt="Valentino X Salon" class="vx-footer-logo" width="72" height="72" loading="lazy" decoding="async">
-                <p class="vx-footer-tag">
+            <div class="vx-ft__col">
+                <img src="img/logo-cropped.webp" alt="Valentino X Salon" class="vx-ft__logo" width="72" height="72" loading="lazy" decoding="async">
+                <p class="vx-ft__tag">
                     More than just a salon — it's self‑expression. Honest care,
                     expert hands, every time.
                 </p>
-                <div class="vx-footer-social">
-                    <a href="https://www.instagram.com/valentinoxsalon/?hl=en" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
-
+                <div class="vx-ft__social">
+                    <a href="https://www.instagram.com/valentinoxsalon/?hl=en" target="_blank" rel="noopener" aria-label="Valentino X Salon on Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                    
                 </div>
             </div>
 
-            <div class="col-lg-3 col-md-6 vx-reveal">
-                <h5 class="vx-footer-heading">Explore</h5>
-                <div class="vx-footer-links">
+            <div class="vx-ft__col">
+                <h2 class="vx-ft__heading">Explore</h2>
+                <div class="vx-ft__links">
                     <a href="index.html">Home</a>
                     <a href="about.html">About Us</a>
                     <a href="service.html">Our Services</a>
@@ -368,39 +388,40 @@
                 </div>
             </div>
 
-            <div class="col-lg-3 col-md-6 vx-reveal">
-                <h5 class="vx-footer-heading">Get In Touch</h5>
-                <div class="vx-footer-contact">
-                    <p><i class="fa fa-map-marker-alt"></i> Mohan Marketing Complex, Shop No-11, Ground Floor, Ashok Nagar (Near Argora Chowk), Ranchi – 834002</p>
-                    <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/919006445333">+91 90064 45333</a></p>
-                    <p><i class="fa fa-phone-alt"></i> <a href="tel:+919204771303">+91 92047 71303</a></p>
-                    <p><i class="fa fa-clock"></i> Open Daily &middot; 10:00 AM – 8:00 PM</p>
+            <div class="vx-ft__col">
+                <h2 class="vx-ft__heading">Get In Touch</h2>
+                <div class="vx-ft__contact">
+                    <p><i class="fa fa-map-marker-alt" aria-hidden="true"></i> Mohan Marketing Complex, Shop No-11, Ground Floor, Ashok Nagar (Near Argora Chowk), Ranchi – 834002</p>
+                   <p><i class="fab fa-whatsapp" aria-hidden="true"></i> <a href="https://wa.me/919006445333" target="_blank" rel="noopener">+91 90064 45333</a></p>
+                    <p><i class="fa fa-phone-alt" aria-hidden="true"></i> <a href="tel:+919204771303">+91 92047 71303</a></p>
+                    <p><i class="fa fa-clock" aria-hidden="true"></i> Open Daily &middot; 10:00 AM – 8:00 PM</p>
                 </div>
             </div>
 
-            <div class="col-lg-3 col-md-6 vx-reveal">
-                <h5 class="vx-footer-heading">Find Us</h5>
-                <div class="vx-footer-map">
-                    <iframe
+            <div class="vx-ft__col">
+                <h2 class="vx-ft__heading">Find Us</h2>
+                <div class="vx-ft__map">
+                    <iframe title="Map of Valentino X Salon, Ashok Nagar, Ranchi"
                         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3663.053844258093!2d85.29801918622954!3d23.35006374547864!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f4e1fb3000c0e9%3A0xfc653adef66fbe16!2sValentino%20X%20Family%20Salon!5e0!3m2!1sen!2sin!4v1786444545087!5m2!1sen!2sin"
                         width="100%" height="180" style="border:0;" allowfullscreen=""
                         loading="lazy" referrerpolicy="strict-origin-when-cross-origin">
                     </iframe>
                     <a href="https://www.google.com/maps/place/Valentino+X+Family+Salon/@23.350229,85.2975365,17z/data=!4m6!3m5!1s0x39f4e1fb3000c0e9:0xfc653adef66fbe16!8m2!3d23.3507385!4d85.3000684!16s%2Fg%2F11x8ly8j3s"
-                       target="_blank" rel="noopener" class="vx-map-link">Open in Maps <i class="fa fa-external-link-alt"></i></a>
+                       target="_blank" rel="noopener" class="vx-ft__maplink">Open in Maps <i class="fa fa-external-link-alt" aria-hidden="true"></i></a>
                 </div>
             </div>
 
         </div>
     </div>
 
-    <div class="vx-footer-bottom">
-        <div class="container">
+    <div class="vx-ft__base">
+        <div class="vx-container">
             <p>&copy; <span id="vxYear"></span> Valentino X Salon. All Rights Reserved.</p>
-            <p class="vx-footer-credit">Designed &amp; Developed by <a href="https://wizket.com" target="_blank" rel="noopener">Wizket</a></p>
+            <p class="vx-ft__credit">Designed &amp; Developed by <a href="https://wizket.com" target="_blank" rel="noopener">Wizket</a></p>
         </div>
     </div>
 </footer>
+<!-- /vx:shell:footer -->
 
 
     <!--=========================================================
@@ -422,19 +443,10 @@ MIT License, Copyright (c) Yaya12085 (Yaya Mohamed), Gaurang7717 (gaurang dumani
 
 
     <!-- JavaScript Libraries -->
-    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
-    <script src="lib/easing/easing.min.js"></script>
-    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
-    <script src="lib/isotope/isotope.pkgd.min.js"></script>
-    <script src="lib/lightbox/js/lightbox.min.js"></script>
 
     <!-- Contact Javascript File -->
-    <script src="https://www.valenxsalon.in/mail/jqBootstrapValidation.min.js"></script>
-    <script src="https://www.valenxsalon.in/mail/contact.js"></script>
 
     <!-- Template Javascript -->
-    <script src="js/main.js"></script>
     <script src="js/home.js"></script>
 
     <!-- Gallery JS -->
@@ -443,6 +455,14 @@ MIT License, Copyright (c) Yaya12085 (Yaya Mohamed), Gaurang7717 (gaurang dumani
     <!-- Instagram Reels (native video) JS -->
     <script src="js/reels.js"></script>
 
-        <script src="js/motion-blur.js" defer></script>
+        <!-- vx:shell:bar -->
+<div class="vx-bb" data-vx-bar>
+    <a class="vx-button vx-button--primary" href="https://wa.me/919006445333?text=Hi%20Valentino%20X%20Salon%2C%20I%20want%20to%20book%20an%20appointment" target="_blank" rel="noopener">Book Appointment</a>
+    <a class="vx-button vx-button--secondary" href="tel:+919006445333">Call Us</a>
+</div>
+<!-- /vx:shell:bar -->
+    <script src="js/foundation/core.js" defer></script>
+    <script src="js/foundation/nav.js" defer></script>
+    <script src="js/foundation/motion.js" defer></script>
 </body>
 </html>

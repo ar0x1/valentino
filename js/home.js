@@ -12,15 +12,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     /* =========================================
-       FOOTER YEAR
-    ========================================= */
-    var yearEl = document.getElementById("vxYear");
-    if (yearEl) {
-        yearEl.textContent = new Date().getFullYear();
-    }
-
-
-    /* =========================================
        RESPONSIVE HERO BACKGROUNDS
        (Swaps in a cropped, mobile-sized image for
        each slide below 768px so the hero looks
@@ -59,42 +50,6 @@ document.addEventListener("DOMContentLoaded", function () {
         } else if (heroMQ.addListener) {
             heroMQ.addListener(setHeroBackgrounds);
         }
-
-    }
-
-
-    /* =========================================
-       SCROLL REVEAL (ambient, auto-play on scroll)
-    ========================================= */
-    var revealEls = document.querySelectorAll(".vx-reveal");
-
-    if ("IntersectionObserver" in window && revealEls.length) {
-
-        var revealObserver = new IntersectionObserver(function (entries, obs) {
-
-            entries.forEach(function (entry) {
-
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("in-view");
-                    obs.unobserve(entry.target);
-                }
-
-            });
-
-        }, {
-            threshold: 0.15,
-            rootMargin: "0px 0px -60px 0px"
-        });
-
-        revealEls.forEach(function (el) {
-            revealObserver.observe(el);
-        });
-
-    } else {
-
-        revealEls.forEach(function (el) {
-            el.classList.add("in-view");
-        });
 
     }
 
@@ -159,31 +114,6 @@ document.addEventListener("DOMContentLoaded", function () {
             });
 
         }
-
-    }
-
-
-    /* =========================================
-       TEAM SECTION — SUBTLE EXTRA PARALLAX
-       (adds a gentle background-position drift
-       on top of the CSS fixed-attachment effect)
-    ========================================= */
-    var teamSection = document.getElementById("vxTeamParallax");
-
-    if (teamSection) {
-
-        window.addEventListener("scroll", function () {
-
-            var rect = teamSection.getBoundingClientRect();
-
-            if (rect.bottom > 0 && rect.top < window.innerHeight) {
-
-                var offset = rect.top * 0.06;
-                teamSection.style.backgroundPosition = "center " + (50 + offset) + "%";
-
-            }
-
-        }, { passive: true });
 
     }
 

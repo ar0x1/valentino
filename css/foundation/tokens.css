@@ -1,0 +1,76 @@
+/* =========================================================
+   VALENTINO X · FOUNDATION TOKENS
+   Source: the approved Crystal & Bone blueprint.
+   Every shared stylesheet reads from these values.
+
+   Breakpoints (media queries cannot read custom properties):
+     phone    0 to 767px      4 columns, 20px margins
+     tablet   768 to 1023px   8 columns, 40px margins, menu + booking bar
+     desktop  1024px and up   12 columns, 24px gutters, 80px margins
+   ========================================================= */
+
+:root {
+    /* Colour */
+    --vx-crystal: #0A0A0B;               /* page ground */
+    --vx-graphite: #17171A;              /* panels, frames, fields */
+    --vx-smoke: #5C5852;                 /* strong dividers */
+    --vx-ash: #8E8A82;                   /* captions and meta, 5.76:1 on crystal */
+    --vx-mist: #CFC9BE;                  /* secondary text, 12.02:1 on crystal */
+    --vx-bone: #F2EEE6;                  /* primary text and accent, 17.10:1 on crystal */
+    --vx-hairline: rgba(242, 238, 230, 0.14);
+    --vx-hairline-strong: rgba(242, 238, 230, 0.32);
+    --vx-scrim: rgba(10, 10, 11, 0.94);  /* header once scrolled */
+
+    /* Type */
+    --vx-font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+    --vx-font-ui: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --vx-fs-display-xl: clamp(3.25rem, 2rem + 6vw, 8.5rem);
+    --vx-fs-h1: clamp(2.75rem, 1.6rem + 4.2vw, 6rem);
+    --vx-fs-h2: clamp(2rem, 1.2rem + 2.6vw, 3.75rem);
+    --vx-fs-h3: clamp(1.35rem, 1rem + 1vw, 1.875rem);
+    --vx-fs-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+    --vx-fs-small: 0.8125rem;
+    --vx-fs-eyebrow: 0.75rem;
+    --vx-fs-button: 0.8125rem;
+    --vx-lh-display: 0.98;
+    --vx-lh-heading: 1.05;
+    --vx-lh-body: 1.7;
+    --vx-track-eyebrow: 0.24em;
+    --vx-track-button: 0.18em;
+    --vx-measure: 68ch;
+
+    /* Space, 4px base */
+    --vx-space-1: 4px;
+    --vx-space-2: 8px;
+    --vx-space-3: 12px;
+    --vx-space-4: 16px;
+    --vx-space-5: 24px;
+    --vx-space-6: 32px;
+    --vx-space-7: 48px;
+    --vx-space-8: 64px;
+    --vx-space-9: 96px;
+    --vx-space-10: 144px;
+    --vx-section-y: clamp(96px, 12vw, 200px);
+
+    /* Layout */
+    --vx-max: 1280px;
+    --vx-margin: 80px;
+    --vx-gutter: 24px;
+    --vx-header-h: 80px;
+    --vx-bar-h: 56px;
+
+    /* Motion */
+    --vx-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --vx-ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+    --vx-dur-fast: 0.4s;
+    --vx-dur-base: 0.9s;
+    --vx-dur-slow: 1.2s;
+    --vx-stagger: 60ms;
+
+    /* Layers */
+    --vx-z-progress: 120;
+    --vx-z-header: 100;
+    --vx-z-menu: 95;
+    --vx-z-bar: 90;
+    --vx-z-loader: 200;
+}
