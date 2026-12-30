@@ -11,7 +11,7 @@
     display:flex;
     align-items:center;
     overflow:hidden;
-    background:#0B0B0B;
+    background:#180D1C;
     padding:150px 0 70px;
 }
 
@@ -28,7 +28,7 @@
     position:absolute;
     inset:0;
     z-index:1;
-    background:linear-gradient(180deg, rgba(8,8,8,.92) 0%, rgba(10,10,10,.68) 22%, rgba(10,10,10,.6) 55%, rgba(11,11,11,.97) 100%);
+    background:linear-gradient(180deg, rgba(19, 10, 23, .92) 0%, rgba(22, 12, 26, .68) 22%, rgba(22, 12, 26, .6) 55%, rgba(24, 13, 28, .97) 100%);
 }
 
 /* Extra fade so the fixed, blurred navbar melts into the image
@@ -49,7 +49,7 @@
     z-index:1;
     border-radius:50%;
     pointer-events:none;
-    background:radial-gradient(circle, rgba(212,175,55,.22) 0%, rgba(212,175,55,0) 70%);
+    background:radial-gradient(circle, rgba(254, 182, 186, .22) 0%, rgba(254, 182, 186, 0) 70%);
     animation:vxDrift 10s ease-in-out infinite;
 }
 .vx-hero-shape-1{ width:260px; height:260px; top:-60px; left:6%; animation-duration:11s; }
@@ -122,7 +122,7 @@
     QUICK CONNECT STRIP
 ==================================================*/
 .vx-quick-connect{
-    background:#0B0B0B;
+    background:#180D1C;
     padding:0 0 90px;
     position:relative;
     z-index:2;
@@ -151,7 +151,7 @@
     display:block;
     text-align:center;
     background:rgba(255,255,255,.035);
-    border:1px solid rgba(212,175,55,.18);
+    border:1px solid rgba(254, 182, 186, .18);
     border-radius:16px;
     padding:34px 18px;
     backdrop-filter:blur(10px);
@@ -162,7 +162,7 @@
 .vx-qc-card:hover{
     transform:translateY(-8px);
     border-color:var(--vx-purple);
-    box-shadow:0 25px 50px rgba(0,0,0,.4);
+    box-shadow:0 25px 50px rgba(6, 2, 10, .4);
 }
 
 .vx-qc-icon{
@@ -170,8 +170,8 @@
     height:58px;
     margin:0 auto 18px;
     border-radius:50%;
-    background:rgba(212,175,55,.12);
-    border:1px solid rgba(212,175,55,.4);
+    background:rgba(254, 182, 186, .12);
+    border:1px solid rgba(254, 182, 186, .4);
     display:flex;
     align-items:center;
     justify-content:center;
@@ -245,7 +245,7 @@
 ==================================================*/
 .vx-contact-main{
     position:relative;
-    background:#0b0b0b;
+    background:#180D1C;
     padding:20px 0 110px;
     overflow:hidden;
 }
@@ -255,7 +255,7 @@
     border-radius:50%;
     pointer-events:none;
     filter:blur(10px);
-    background:radial-gradient(circle, rgba(212,175,55,.18) 0%, rgba(212,175,55,0) 70%);
+    background:radial-gradient(circle, rgba(254, 182, 186, .18) 0%, rgba(254, 182, 186, 0) 70%);
     animation:vxDrift 14s ease-in-out infinite;
     z-index:0;
 }
@@ -282,8 +282,8 @@
     width:50px;
     height:50px;
     border-radius:50%;
-    background:rgba(212,175,55,.12);
-    border:1px solid rgba(212,175,55,.4);
+    background:rgba(254, 182, 186, .12);
+    border:1px solid rgba(254, 182, 186, .4);
     display:flex;
     align-items:center;
     justify-content:center;
@@ -322,14 +322,14 @@
 .vx-form-card{
     height:100%;
     background:rgba(255,255,255,.035);
-    border:1px solid rgba(212,175,55,.18);
+    border:1px solid rgba(254, 182, 186, .18);
     border-radius:20px;
     padding:48px 42px;
     backdrop-filter:blur(12px);
     transition:.4s;
 }
 
-.vx-form-card:hover{ border-color:rgba(212,175,55,.4); }
+.vx-form-card:hover{ border-color:rgba(254, 182, 186, .4); }
 
 .vx-form-title{
     font-family:'Playfair Display', serif;
@@ -376,8 +376,8 @@
 .vx-field select:focus,
 .vx-field textarea:focus{
     border-color:var(--vx-purple);
-    background:rgba(212,175,55,.06);
-    box-shadow:0 0 0 3px rgba(212,175,55,.12);
+    background:rgba(254, 182, 186, .06);
+    box-shadow:0 0 0 3px rgba(254, 182, 186, .12);
 }
 
 .vx-field select{ appearance:none; -webkit-appearance:none; cursor:pointer; }
@@ -424,7 +424,7 @@
     MAP
 ==================================================*/
 .vx-map-section{
-    background:#0b0b0b;
+    background:#180D1C;
     padding:0 0 110px;
 }
 
@@ -442,7 +442,7 @@
     width:100%;
     border-radius:20px;
     filter:grayscale(45%) contrast(1.1);
-    box-shadow:0 30px 70px rgba(0,0,0,.5);
+    box-shadow:0 30px 70px rgba(6, 2, 10, .5);
 }
 
 .vx-map-card{
@@ -450,8 +450,8 @@
     top:32px;
     left:32px;
     max-width:280px;
-    background:rgba(11,11,11,.85);
-    border:1px solid rgba(212,175,55,.3);
+    background:rgba(24, 13, 28, .85);
+    border:1px solid rgba(254, 182, 186, .3);
     border-radius:16px;
     padding:26px 26px 22px;
     backdrop-filter:blur(12px);
@@ -465,7 +465,7 @@
     height:16px;
     border-radius:50%;
     background:var(--vx-gold-gradient, var(--vx-purple));
-    box-shadow:0 0 0 0 rgba(212,175,55,.6);
+    box-shadow:0 0 0 0 rgba(254, 182, 186, .6);
     animation:vxStatusPulse 2s ease-out infinite;
 }
 
@@ -495,7 +495,7 @@
     font-size:13px;
     font-weight:600;
     text-decoration:none !important;
-    border-bottom:1px solid rgba(212,175,55,.4);
+    border-bottom:1px solid rgba(254, 182, 186, .4);
     padding-bottom:2px;
     transition:.3s;
 }
@@ -517,7 +517,7 @@
 ==================================================*/
 .vx-franchise{
     position:relative;
-    background:#111111;
+    background:#211325;
     padding:110px 0;
     overflow:hidden;
 }
@@ -526,7 +526,7 @@
     position:absolute;
     border-radius:50%;
     pointer-events:none;
-    background:radial-gradient(circle, rgba(212,175,55,.16) 0%, rgba(212,175,55,0) 70%);
+    background:radial-gradient(circle, rgba(254, 182, 186, .16) 0%, rgba(254, 182, 186, 0) 70%);
     animation:vxDrift 12s ease-in-out infinite;
 }
 .vx-franchise-shape-1{ width:340px; height:340px; top:-8%; right:-6%; animation-duration:15s; }
@@ -549,7 +549,7 @@
 
 .vx-franchise-card{
     background:rgba(255,255,255,.03);
-    border:1px solid rgba(212,175,55,.18);
+    border:1px solid rgba(254, 182, 186, .18);
     border-radius:18px;
     padding:38px 28px;
     text-align:center;
@@ -559,15 +559,15 @@
 .vx-franchise-card:hover{
     transform:translateY(-8px);
     border-color:var(--vx-purple);
-    box-shadow:0 25px 50px rgba(0,0,0,.4);
+    box-shadow:0 25px 50px rgba(6, 2, 10, .4);
 }
 
 .vx-franchise-card .vx-mv-icon{
     width:64px;
     height:64px;
     border-radius:50%;
-    background:rgba(212,175,55,.12);
-    border:1px solid rgba(212,175,55,.4);
+    background:rgba(254, 182, 186, .12);
+    border:1px solid rgba(254, 182, 186, .4);
     display:flex;
     align-items:center;
     justify-content:center;
@@ -625,9 +625,9 @@
     TRUST MARQUEE (continuous auto-scroll)
 ==================================================*/
 .vx-marquee-section{
-    background:#0B0B0B;
-    border-top:1px solid rgba(212,175,55,.15);
-    border-bottom:1px solid rgba(212,175,55,.15);
+    background:#180D1C;
+    border-top:1px solid rgba(254, 182, 186, .15);
+    border-bottom:1px solid rgba(254, 182, 186, .15);
     padding:22px 0;
     overflow:hidden;
 }
@@ -675,7 +675,7 @@
     FAQ
 ==================================================*/
 .vx-faq-section{
-    background:#0b0b0b;
+    background:#180D1C;
     padding:110px 0;
 }
 
@@ -759,7 +759,7 @@
     position:absolute;
     inset:0;
     z-index:1;
-    background:linear-gradient(180deg, rgba(10,10,10,.88) 0%, rgba(10,10,10,.72) 50%, rgba(10,10,10,.9) 100%);
+    background:linear-gradient(180deg, rgba(22, 12, 26, .88) 0%, rgba(22, 12, 26, .72) 50%, rgba(22, 12, 26, .9) 100%);
 }
 
 .vx-cta-particle{
