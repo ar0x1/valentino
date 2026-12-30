@@ -77,7 +77,10 @@
         }
 
         wrap(el);
-        el.setAttribute("aria-label", label);
+        var srText = document.createElement("span");
+        srText.className = "vx-visually-hidden";
+        srText.textContent = label;
+        el.appendChild(srText);
     }
 
     var splitTargets = document.querySelectorAll(SELECT.split);

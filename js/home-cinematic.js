@@ -74,7 +74,7 @@
         var words = splitWords(quote);
         gsap.fromTo(
             words,
-            { opacity: 0.18 },
+            { opacity: 0.5 },
             {
                 opacity: 1,
                 ease: "none",

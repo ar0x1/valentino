@@ -1,0 +1,204 @@
+/* =========================================================
+   Legal pages (Privacy Policy) and the custom 404 page.
+   Uses the shared foundation tokens only. No new colours.
+   ========================================================= */
+
+.vx-lg {
+    background: var(--vx-crystal);
+    color: var(--vx-bone);
+    padding-top: calc(var(--vx-header-h) + var(--vx-space-6));
+    padding-bottom: var(--vx-section-y);
+    min-height: 70vh;
+}
+
+.vx-lg__crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--vx-space-2);
+    list-style: none;
+    margin: 0 0 var(--vx-space-5);
+    padding: 0;
+    font-family: var(--vx-font-ui);
+    font-size: var(--vx-fs-small);
+    color: var(--vx-ash);
+}
+
+.vx-lg__crumbs li + li::before {
+    content: "/";
+    margin-right: var(--vx-space-2);
+    color: var(--vx-smoke);
+}
+
+.vx-lg__crumbs a {
+    color: var(--vx-mist);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.vx-lg__eyebrow {
+    font-family: var(--vx-font-ui);
+    font-size: var(--vx-fs-eyebrow);
+    letter-spacing: var(--vx-track-eyebrow);
+    text-transform: uppercase;
+    color: var(--vx-ash);
+    margin: 0 0 var(--vx-space-3);
+}
+
+.vx-lg__title {
+    font-family: var(--vx-font-display);
+    font-size: var(--vx-fs-h1);
+    line-height: var(--vx-lh-heading);
+    font-weight: 600;
+    margin: 0 0 var(--vx-space-3);
+}
+
+.vx-lg__updated {
+    font-family: var(--vx-font-ui);
+    font-size: var(--vx-fs-small);
+    color: var(--vx-ash);
+    margin: 0 0 var(--vx-space-7);
+}
+
+.vx-lg__body {
+    max-width: var(--vx-measure);
+    border-top: 1px solid var(--vx-hairline);
+    padding-top: var(--vx-space-6);
+}
+
+.vx-lg__section + .vx-lg__section {
+    margin-top: var(--vx-space-6);
+}
+
+.vx-lg__section h2 {
+    font-family: var(--vx-font-display);
+    font-size: var(--vx-fs-h3);
+    line-height: var(--vx-lh-heading);
+    font-weight: 600;
+    margin: 0 0 var(--vx-space-3);
+}
+
+.vx-lg__section p,
+.vx-lg__list li {
+    font-family: var(--vx-font-ui);
+    font-size: var(--vx-fs-body);
+    line-height: var(--vx-lh-body);
+    color: var(--vx-mist);
+    margin: 0 0 var(--vx-space-3);
+}
+
+.vx-lg__section strong {
+    color: var(--vx-bone);
+    font-weight: 600;
+}
+
+.vx-lg__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.vx-lg__list li {
+    padding-left: var(--vx-space-4);
+    position: relative;
+}
+
+.vx-lg__list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.7em;
+    width: 6px;
+    height: 1px;
+    background: var(--vx-ash);
+}
+
+.vx-lg a {
+    color: var(--vx-bone);
+    text-decoration: underline;
+    text-decoration-color: var(--vx-ash);
+    text-underline-offset: 3px;
+}
+
+.vx-lg a:hover,
+.vx-lg a:focus-visible {
+    text-decoration-color: var(--vx-bone);
+}
+
+.vx-lg a:focus-visible,
+.vx-nf__link:focus-visible {
+    outline: 2px solid var(--vx-bone);
+    outline-offset: 3px;
+}
+
+/* ---------- 404 ---------- */
+
+.vx-nf__inner {
+    max-width: 880px;
+}
+
+.vx-nf__lead {
+    font-family: var(--vx-font-ui);
+    font-size: var(--vx-fs-body);
+    line-height: var(--vx-lh-body);
+    color: var(--vx-mist);
+    max-width: var(--vx-measure);
+    margin: 0 0 var(--vx-space-6);
+}
+
+.vx-nf__links {
+    list-style: none;
+    margin: 0 0 var(--vx-space-6);
+    padding: 0;
+    display: grid;
+    gap: var(--vx-space-3);
+    grid-template-columns: 1fr;
+    border-top: 1px solid var(--vx-hairline);
+}
+
+.vx-nf__link {
+    display: flex;
+    flex-direction: column;
+    gap: var(--vx-space-1);
+    min-height: 44px;
+    padding: var(--vx-space-4) 0;
+    border-bottom: 1px solid var(--vx-hairline);
+    color: var(--vx-bone);
+    text-decoration: none;
+}
+
+.vx-nf__link span {
+    font-family: var(--vx-font-display);
+    font-size: var(--vx-fs-h3);
+    line-height: var(--vx-lh-heading);
+}
+
+.vx-nf__link small {
+    font-family: var(--vx-font-ui);
+    font-size: var(--vx-fs-small);
+    color: var(--vx-ash);
+}
+
+.vx-nf__link:hover span {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.vx-nf__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--vx-space-3);
+}
+
+@media (min-width: 768px) {
+    .vx-nf__links {
+        grid-template-columns: 1fr 1fr;
+        column-gap: var(--vx-space-6);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vx-lg a,
+    .vx-nf__link span {
+        transition: none;
+    }
+}

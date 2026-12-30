@@ -71,7 +71,7 @@
         var words = splitWords(quote);
         gsap.fromTo(
             words,
-            { opacity: 0.18 },
+            { opacity: 0.5 },
             {
                 opacity: 1,
                 ease: "none",
@@ -92,7 +92,7 @@
         var list = document.querySelector(".vx-ab-themes");
         gsap.fromTo(
             themes,
-            { opacity: 0.28 },
+            { opacity: 0.5 },
             {
                 opacity: 1,
                 ease: "none",

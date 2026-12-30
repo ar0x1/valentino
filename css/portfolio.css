@@ -107,7 +107,7 @@
 .vx-pf-cap__no {
     font-size: var(--vx-fs-eyebrow);
     letter-spacing: var(--vx-track-eyebrow);
-    color: var(--vx-smoke);
+    color: var(--vx-ash);
     font-variant-numeric: tabular-nums;
 }
 
@@ -283,7 +283,7 @@
 .vx-pf-filter__count {
     font-size: 0.75rem;
     font-variant-numeric: tabular-nums;
-    color: var(--vx-smoke);
+    color: var(--vx-ash);
 }
 
 .vx-pf-filter:hover,
