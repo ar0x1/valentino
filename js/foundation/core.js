@@ -107,7 +107,6 @@
     var loader = document.getElementById("vxLoader");
 
     function finishLoading() {
-        root.classList.remove("vx-loading");
         if (!loader) {
             return;
         }
@@ -146,7 +145,6 @@
             window.clearInterval(timer);
         });
     } else {
-        root.classList.remove("vx-loading");
     }
 
     /* ---------- Page transitions ----------

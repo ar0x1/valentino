@@ -2,9 +2,9 @@
    VALENTINO X · MOTION
    One scroll-trigger system for every page, built on
    IntersectionObserver and the VX.onScroll bus from core.js.
-   GSAP is used only by the home-page pinned sequence
-   (js/home-cinematic.js), which needs scrubbing. Elements that
-   GSAP controls must not carry these attributes.
+   GSAP is used only by the home-page cinematic layer
+   (js/home-cinematic.js). Elements that GSAP scrubs must not
+   carry these attributes; parallax sits on an inner wrapper.
 
    Attributes (markup):
      data-vx-reveal              fade and rise once when in view
@@ -15,7 +15,7 @@
      data-vx-delay="200"        delay in milliseconds
      data-vx-magnetic           button leans toward the pointer
      data-vx-drift              element drifts up and fades with the
-                                first viewport of scroll (hero copy)
+                                first viewport of scroll
 
    Legacy class .vx-reveal (inner pages) is supported here as
    well, so there is exactly one reveal system.
@@ -37,8 +37,7 @@
         stagger: "[data-vx-stagger]",
         seen: "[data-vx-seen]",
         magnetic: "[data-vx-magnetic], .vx-buttons a, .vx-center-btn a",
-        drift: "[data-vx-drift], .vx-hero .vx-content",
-        team: "#vxTeamParallax"
+        drift: "[data-vx-drift]"
     };
 
     /* ---------- 1. Split headlines into words ----------
@@ -141,19 +140,6 @@
             root.style.setProperty("--vx-scroll", p.toFixed(4));
         });
         onDestroy(unsubscribeDrift);
-    }
-
-    /* ---------- 6. Team section: slow background drift (home) ---------- */
-    var team = document.querySelector(SELECT.team);
-    if (team && !reduced) {
-        var unsubscribeTeam = VX.onScroll(function () {
-            var rect = team.getBoundingClientRect();
-            if (rect.bottom > 0 && rect.top < window.innerHeight) {
-                var offset = rect.top * 0.06;
-                team.style.backgroundPosition = "center " + (50 + offset) + "%";
-            }
-        });
-        onDestroy(unsubscribeTeam);
     }
 
     /* ---------- 7. Magnetic buttons: fine pointers only, 12px at most ---------- */

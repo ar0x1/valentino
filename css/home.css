@@ -1,0 +1,1206 @@
+/* =========================================================
+   VALENTINO X · HOME
+   Home-only layout, built on the foundation tokens, frames,
+   grid and motion attributes. Every block uses the vx-hm-
+   prefix, so nothing here reaches the inner pages.
+
+   Breakpoints: phone below 768px, tablet 768-1023px, desktop
+   from 1024px. Each one has its own composition, not a shrunk
+   desktop. Image ratios never change with the viewport:
+   16:9 for interiors, 4:5 for services and gallery, 9:16 for
+   footage. The phone hero is the one approved exception (4:5).
+
+   Motion here is CSS for entrances and hover states. GSAP only
+   scrubs transforms and opacity (js/home-cinematic.js), and
+   reduced motion turns every one of these off.
+   ========================================================= */
+
+/* ---------- Shared pieces ---------- */
+.vx-hm-display {
+    margin: 0;
+    font-family: var(--vx-font-display);
+    font-weight: 500;
+    font-size: var(--vx-fs-h2);
+    line-height: var(--vx-lh-heading);
+    letter-spacing: -0.01em;
+    color: var(--vx-bone);
+    text-wrap: balance;
+}
+
+.vx-hm-display--xl {
+    font-size: clamp(2.75rem, 1.2rem + 6vw, 7rem);
+    line-height: 1;
+    max-width: 13ch;
+}
+
+.vx-hm-head {
+    display: grid;
+    gap: var(--vx-space-4);
+    margin-bottom: clamp(40px, 6vw, 80px);
+}
+
+.vx-hm-lead,
+.vx-hm-body {
+    margin: 0;
+    max-width: 46ch;
+    color: var(--vx-mist);
+    font-size: var(--vx-fs-body);
+    line-height: var(--vx-lh-body);
+}
+
+.vx-hm-center {
+    display: flex;
+    justify-content: center;
+    margin-top: clamp(40px, 6vw, 72px);
+}
+
+.vx-hm-par {
+    position: absolute;
+    inset: -8% 0;
+}
+
+.vx-hm-par > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.vx-frame > .vx-hm-par {
+    position: absolute;
+}
+
+.vx-hm-icon {
+    width: 1.1em;
+    height: 1.1em;
+    flex: 0 0 auto;
+}
+
+/* Sections that sit on graphite, so the rhythm alternates */
+.vx-hm-services,
+.vx-hm-space,
+.vx-hm-reviews {
+    background: var(--vx-graphite);
+}
+
+.vx-hm-services,
+.vx-hm-gallery,
+.vx-hm-intro,
+.vx-hm-founder,
+.vx-hm-partners,
+.vx-hm-space,
+.vx-hm-reviews {
+    padding-block: var(--vx-section-y);
+}
+
+.vx-hm-intro,
+.vx-hm-gallery,
+.vx-hm-founder,
+.vx-hm-partners {
+    background: var(--vx-crystal);
+}
+
+/* =========================================================
+   1. HERO
+   ========================================================= */
+.vx-hm-hero {
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    min-height: 620px;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--vx-crystal);
+    color: var(--vx-bone);
+}
+
+.vx-hm-hero__stage {
+    position: absolute;
+    inset: 0;
+}
+
+.vx-hm-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1.2s var(--vx-ease-inout), visibility 0s linear 1.2s;
+}
+
+.vx-hm-slide.is-active {
+    z-index: 1;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 1.2s var(--vx-ease-inout), visibility 0s;
+}
+
+.vx-hm-slide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgba(10, 10, 11, 0.82) 0%, rgba(10, 10, 11, 0.42) 48%, rgba(10, 10, 11, 0.08) 100%),
+        linear-gradient(0deg, rgba(10, 10, 11, 0.7) 0%, rgba(10, 10, 11, 0) 52%);
+    pointer-events: none;
+}
+
+.vx-hm-slide__media {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+}
+
+.vx-hm-slide__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 62% 50%;
+}
+
+.vx-hm-slide.is-active .vx-hm-slide__media img {
+    animation: vx-hm-settle 7s var(--vx-ease-out) both;
+}
+
+@keyframes vx-hm-settle {
+    from {
+        transform: scale(1.08);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}
+
+.vx-hm-slide__copy {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: clamp(128px, 22vh, 190px);
+    z-index: 2;
+}
+
+.vx-hm-slide__eyebrow,
+.vx-hm-slide__actions {
+    opacity: 0;
+    transform: translate(0, 14px);
+    transition: opacity 0.9s var(--vx-ease-out), transform 0.9s var(--vx-ease-out);
+}
+
+.vx-hm-slide__eyebrow {
+    display: block;
+    margin-bottom: var(--vx-space-4);
+    color: var(--vx-mist);
+}
+
+.vx-hm-slide__title {
+    max-width: 13ch;
+    margin: 0 0 var(--vx-space-6);
+    font-family: var(--vx-font-display);
+    font-weight: 500;
+    font-size: clamp(2.6rem, 1.4rem + 6vw, 7.5rem);
+    line-height: 1;
+    letter-spacing: -0.015em;
+    color: var(--vx-bone);
+}
+
+.vx-hm-slide__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.vx-hm-slide.is-active .vx-hm-slide__eyebrow,
+.vx-hm-slide.is-active .vx-hm-slide__actions {
+    opacity: 1;
+    transform: none;
+}
+
+.vx-hm-slide.is-active .vx-hm-slide__actions {
+    transition-delay: 0.35s;
+}
+
+.vx-hm-hero__controls {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 3;
+}
+
+.vx-hm-hero__bar {
+    display: flex;
+    align-items: center;
+    gap: var(--vx-space-5);
+    min-height: 76px;
+}
+
+.vx-hm-hero__count {
+    margin: 0 auto 0 0;
+    font-family: var(--vx-font-display);
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+    color: var(--vx-bone);
+}
+
+.vx-hm-dots {
+    display: flex;
+    align-items: center;
+}
+
+.vx-hm-dot {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.vx-hm-dot::before {
+    content: "";
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    top: 50%;
+    height: 2px;
+    margin-top: -1px;
+    background: rgba(242, 238, 230, 0.36);
+    transition: background var(--vx-dur-base) var(--vx-ease-out);
+}
+
+.vx-hm-dot:hover::before,
+.vx-hm-dot.is-active::before {
+    background: var(--vx-bone);
+}
+
+.vx-hm-icon-btn {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--vx-hairline-strong);
+    background: transparent;
+    color: var(--vx-bone);
+    cursor: pointer;
+    transition: border-color var(--vx-dur-base) var(--vx-ease-out);
+}
+
+.vx-hm-icon-btn:hover {
+    border-color: var(--vx-bone);
+}
+
+.vx-hm-icon-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.vx-hm-icon-btn .vx-hm-icon-btn__play {
+    display: none;
+}
+
+.vx-hm-hero[data-paused] .vx-hm-icon-btn__pause {
+    display: none;
+}
+
+.vx-hm-hero[data-paused] .vx-hm-icon-btn__play {
+    display: block;
+}
+
+.vx-hm-progress {
+    position: relative;
+    height: 2px;
+    overflow: hidden;
+    background: rgba(242, 238, 230, 0.14);
+}
+
+.vx-hm-progress > span {
+    position: absolute;
+    inset: 0;
+    background: var(--vx-bone);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+}
+
+.vx-hm-hero[data-playing] .vx-hm-progress > span {
+    animation: vx-hm-progress var(--vx-hm-dur, 6s) linear forwards;
+}
+
+.vx-hm-hero[data-paused] .vx-hm-progress > span {
+    animation-play-state: paused;
+}
+
+@keyframes vx-hm-progress {
+    to {
+        transform: scaleX(1);
+    }
+}
+
+.vx-hm-scroll-cue {
+    position: absolute;
+    right: var(--vx-margin);
+    bottom: 120px;
+    z-index: 3;
+    width: 1px;
+    height: 72px;
+    background: linear-gradient(to bottom, rgba(242, 238, 230, 0) 0%, var(--vx-bone) 100%);
+    opacity: 0.6;
+}
+
+/* =========================================================
+   2. BRAND INTRODUCTION
+   ========================================================= */
+.vx-hm-intro__grid {
+    display: grid;
+    gap: clamp(56px, 8vw, 120px);
+    align-items: center;
+}
+
+.vx-hm-intro__copy {
+    display: grid;
+    gap: var(--vx-space-5);
+    align-content: start;
+}
+
+.vx-hm-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--vx-space-4);
+    margin: var(--vx-space-3) 0 var(--vx-space-3);
+    padding-top: var(--vx-space-5);
+    border-top: 1px solid var(--vx-hairline);
+}
+
+.vx-hm-stat {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+}
+
+.vx-hm-stat__num {
+    font-family: var(--vx-font-display);
+    font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--vx-bone);
+}
+
+.vx-hm-stat__label {
+    font-size: var(--vx-fs-small);
+    line-height: 1.4;
+    color: var(--vx-mist);
+}
+
+.vx-hm-collage {
+    position: relative;
+    padding-bottom: 14%;
+}
+
+.vx-hm-collage__main {
+    width: 100%;
+    margin: 0;
+}
+
+.vx-hm-collage__inset {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 42%;
+    margin: 0;
+    border: 10px solid var(--vx-crystal);
+}
+
+.vx-hm-badge {
+    position: absolute;
+    top: -20px;
+    right: 0;
+    display: grid;
+    gap: 2px;
+    padding: var(--vx-space-3) var(--vx-space-4);
+    background: var(--vx-crystal);
+    border: 1px solid var(--vx-hairline-strong);
+}
+
+.vx-hm-badge span {
+    font-size: var(--vx-fs-eyebrow);
+    letter-spacing: var(--vx-track-eyebrow);
+    text-transform: uppercase;
+    color: var(--vx-ash);
+}
+
+.vx-hm-badge strong {
+    font-family: var(--vx-font-display);
+    font-weight: 500;
+    font-size: 1.75rem;
+    line-height: 1;
+    color: var(--vx-bone);
+}
+
+@media (min-width: 1024px) {
+    .vx-hm-intro__grid {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+
+    .vx-hm-collage {
+        padding-bottom: 22%;
+        padding-left: 6%;
+    }
+
+    .vx-hm-collage__inset {
+        width: 40%;
+    }
+}
+
+/* =========================================================
+   3. SIGNATURE SERVICES
+   Desktop: a sticky photograph changes with the active row.
+   Phone and tablet: the same five categories as a list with
+   a thumbnail each, so every row is a large, easy tap target.
+   ========================================================= */
+.vx-hm-services__layout {
+    display: grid;
+    gap: var(--vx-space-6);
+}
+
+.vx-hm-services__stage {
+    display: none;
+}
+
+.vx-hm-svc-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--vx-hairline);
+}
+
+.vx-hm-svc {
+    border-top: 1px solid var(--vx-hairline);
+}
+
+.vx-hm-svc__link {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr) 24px;
+    align-items: center;
+    gap: var(--vx-space-4);
+    padding-block: var(--vx-space-4);
+    color: var(--vx-bone);
+    text-decoration: none;
+}
+
+.vx-hm-svc__num {
+    grid-column: 1 / 2;
+    align-self: start;
+    font-size: var(--vx-fs-eyebrow);
+    letter-spacing: var(--vx-track-eyebrow);
+    font-variant-numeric: tabular-nums;
+    color: var(--vx-ash);
+}
+
+.vx-hm-svc__thumb {
+    grid-column: 1 / 2;
+    grid-row: 1 / 3;
+    display: block;
+    width: 96px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    background: var(--vx-crystal);
+}
+
+.vx-hm-svc__name {
+    grid-column: 2 / 3;
+    font-family: var(--vx-font-display);
+    font-size: clamp(2rem, 1.2rem + 3vw, 2.75rem);
+    line-height: 1.08;
+    color: var(--vx-bone);
+    transition: color var(--vx-dur-base) var(--vx-ease-out);
+}
+
+.vx-hm-svc__arrow {
+    grid-column: 3 / 4;
+    grid-row: 1 / 3;
+    width: 24px;
+    height: 24px;
+    color: var(--vx-bone);
+}
+
+.vx-hm-svc__link:focus-visible {
+    outline: 2px solid var(--vx-bone);
+    outline-offset: 4px;
+}
+
+@media (min-width: 768px) {
+    .vx-hm-svc__link {
+        grid-template-columns: 140px minmax(0, 1fr) 32px;
+    }
+
+    .vx-hm-svc__thumb {
+        width: 140px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .vx-hm-services__layout {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        align-items: start;
+        gap: var(--vx-gutter);
+    }
+
+    .vx-hm-services__stage {
+        position: sticky;
+        top: calc(var(--vx-header-h) + 24px);
+        display: flex;
+        justify-content: center;
+        align-self: start;
+    }
+
+    .vx-hm-services__frame {
+        position: relative;
+        width: min(100%, calc((100svh - var(--vx-header-h) - 48px) * 0.8));
+        aspect-ratio: 4 / 5;
+        overflow: hidden;
+        background: var(--vx-crystal);
+    }
+
+    .vx-hm-services__frame img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        transform: scale(1.04);
+        transition: opacity 1s var(--vx-ease-inout), transform 1.6s var(--vx-ease-out);
+    }
+
+    .vx-hm-services__frame img.is-active {
+        opacity: 1;
+        transform: none;
+    }
+
+    .vx-hm-svc__link {
+        grid-template-columns: 64px minmax(0, 1fr) 40px;
+        min-height: 34svh;
+        padding-block: var(--vx-space-6);
+        align-content: center;
+    }
+
+    .vx-hm-svc__thumb {
+        display: none;
+    }
+
+    .vx-hm-svc__num {
+        grid-row: 1 / 2;
+    }
+
+    .vx-hm-svc__name {
+        grid-column: 2 / 3;
+        grid-row: 1 / 2;
+        font-size: clamp(2.75rem, 1.2rem + 3.8vw, 5.5rem);
+        line-height: 1;
+        color: var(--vx-smoke);
+    }
+
+    .vx-hm-svc__arrow {
+        grid-column: 3 / 4;
+        grid-row: 1 / 2;
+        opacity: 0;
+        transform: translate(-12px, 0);
+        transition: opacity var(--vx-dur-base) var(--vx-ease-out), transform var(--vx-dur-base) var(--vx-ease-out);
+    }
+
+    .vx-hm-svc.is-active .vx-hm-svc__name,
+    .vx-hm-svc__link:hover .vx-hm-svc__name,
+    .vx-hm-svc__link:focus-visible .vx-hm-svc__name {
+        color: var(--vx-bone);
+    }
+
+    .vx-hm-svc.is-active .vx-hm-svc__arrow,
+    .vx-hm-svc__link:hover .vx-hm-svc__arrow,
+    .vx-hm-svc__link:focus-visible .vx-hm-svc__arrow {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* =========================================================
+   4. CREATIVE PORTFOLIO PREVIEW
+   An asymmetric four-photograph composition. Hover lifts the
+   tile in 2D; nothing tilts.
+   ========================================================= */
+.vx-hm-gallery__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+}
+
+.vx-hm-tile {
+    display: block;
+    color: var(--vx-bone);
+    text-decoration: none;
+    transition: translate var(--vx-dur-slow) var(--vx-ease-out);
+}
+
+.vx-hm-tile > .vx-frame {
+    display: block;
+}
+
+.vx-hm-tile:hover,
+.vx-hm-tile:focus-visible {
+    translate: 0 -10px;
+}
+
+.vx-hm-tile:focus-visible {
+    outline: 2px solid var(--vx-bone);
+    outline-offset: 6px;
+}
+
+.vx-hm-tile__label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--vx-hairline);
+    font-size: var(--vx-fs-eyebrow);
+    letter-spacing: var(--vx-track-eyebrow);
+    text-transform: uppercase;
+}
+
+.vx-hm-tile__label svg {
+    width: 18px;
+    height: 18px;
+    transition: transform var(--vx-dur-base) var(--vx-ease-out);
+}
+
+.vx-hm-tile:hover .vx-hm-tile__label svg,
+.vx-hm-tile:focus-visible .vx-hm-tile__label svg {
+    transform: translate(4px, 0);
+}
+
+.vx-hm-tile--a {
+    grid-column: 1 / -1;
+}
+
+.vx-hm-tile--b {
+    grid-column: 1 / 2;
+}
+
+.vx-hm-tile--c {
+    grid-column: 2 / 3;
+    margin-top: 48px;
+}
+
+.vx-hm-tile--d {
+    grid-column: 1 / -1;
+    width: 78%;
+    justify-self: end;
+}
+
+@media (min-width: 768px) {
+    .vx-hm-gallery__grid {
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+        gap: 24px;
+    }
+
+    .vx-hm-tile--a {
+        grid-column: 1 / 6;
+    }
+
+    .vx-hm-tile--b {
+        grid-column: 6 / 9;
+        margin-top: 120px;
+    }
+
+    .vx-hm-tile--c {
+        grid-column: 2 / 5;
+        margin-top: 0;
+    }
+
+    .vx-hm-tile--d {
+        grid-column: 5 / 9;
+        width: auto;
+        margin-top: 80px;
+        justify-self: stretch;
+    }
+}
+
+@media (min-width: 1024px) {
+    .vx-hm-gallery__grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: var(--vx-gutter);
+    }
+
+    .vx-hm-tile--a {
+        grid-column: 1 / 7;
+    }
+
+    .vx-hm-tile--b {
+        grid-column: 8 / 13;
+        margin-top: 14vw;
+    }
+
+    .vx-hm-tile--c {
+        grid-column: 2 / 6;
+        margin-top: 0;
+    }
+
+    .vx-hm-tile--d {
+        grid-column: 7 / 12;
+        margin-top: 16vw;
+    }
+}
+
+/* =========================================================
+   5. SALON EXPERIENCE
+   A still interior and a strip of real footage. Footage plays
+   muted only while it is on screen, and never under reduced
+   motion (js/home.js).
+   ========================================================= */
+.vx-hm-space__top {
+    display: grid;
+    gap: var(--vx-space-6);
+    align-items: end;
+}
+
+.vx-hm-space__copy {
+    display: grid;
+    gap: var(--vx-space-4);
+}
+
+.vx-hm-space__still {
+    margin: 0;
+}
+
+.vx-hm-reels {
+    display: flex;
+    gap: 12px;
+    margin: clamp(48px, 6vw, 80px) -20px 0;
+    padding: 0 20px 4px;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.vx-hm-reels::-webkit-scrollbar {
+    display: none;
+}
+
+.vx-hm-reel {
+    flex: 0 0 62%;
+    margin: 0;
+    scroll-snap-align: start;
+}
+
+.vx-hm-reel .vx-frame {
+    background: var(--vx-crystal);
+}
+
+.vx-hm-reel video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@media (min-width: 768px) {
+    .vx-hm-reels {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin: clamp(48px, 6vw, 80px) 0 0;
+        padding: 0;
+        overflow: visible;
+    }
+
+    .vx-hm-reel {
+        flex: none;
+    }
+}
+
+@media (min-width: 1024px) {
+    .vx-hm-space__top {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+
+    .vx-hm-reels {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+
+/* =========================================================
+   6. FOUNDER AND TEAM
+   ========================================================= */
+.vx-hm-founder__grid {
+    display: grid;
+    gap: clamp(40px, 6vw, 96px);
+    align-items: center;
+}
+
+.vx-hm-founder__portrait {
+    margin: 0;
+    width: min(100%, 520px);
+}
+
+.vx-hm-quote {
+    margin: 0;
+}
+
+.vx-hm-quote p {
+    margin: 0;
+    font-family: var(--vx-font-display);
+    font-size: clamp(1.75rem, 1.1rem + 1.9vw, 3rem);
+    line-height: 1.3;
+    color: var(--vx-bone);
+    text-wrap: pretty;
+}
+
+.vx-hm-founder__name {
+    margin: var(--vx-space-6) 0 var(--vx-space-2);
+    font-family: var(--vx-font-ui);
+    font-size: var(--vx-fs-small);
+    font-weight: 500;
+    letter-spacing: var(--vx-track-eyebrow);
+    text-transform: uppercase;
+    color: var(--vx-bone);
+}
+
+.vx-hm-founder__role {
+    margin: 0;
+    color: var(--vx-ash);
+    font-size: var(--vx-fs-small);
+}
+
+@media (min-width: 1024px) {
+    .vx-hm-founder__grid {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    }
+
+}
+
+.vx-hm-team .vx-frame {
+    margin: 0;
+    background: var(--vx-crystal);
+}
+
+.vx-hm-team__label {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    padding: var(--vx-space-6) var(--vx-space-5) var(--vx-space-5);
+    background: linear-gradient(to top, rgba(10, 10, 11, 0.8), rgba(10, 10, 11, 0));
+    color: var(--vx-bone);
+}
+
+/* =========================================================
+   7. SOCIAL PROOF
+   The lead review is set large. The other two follow as
+   quiet columns. Star icons are decorative; the rating
+   claim is the one already on the page.
+   ========================================================= */
+.vx-hm-review {
+    margin: 0;
+}
+
+.vx-hm-review--lead {
+    margin-bottom: clamp(56px, 7vw, 104px);
+}
+
+.vx-hm-review__text {
+    margin: 0;
+    font-family: var(--vx-font-display);
+    font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.4rem);
+    line-height: 1.22;
+    color: var(--vx-bone);
+    max-width: 26ch;
+    text-wrap: pretty;
+}
+
+.vx-hm-review__text--sm {
+    font-size: clamp(1.3rem, 1rem + 0.9vw, 1.7rem);
+    line-height: 1.4;
+    max-width: none;
+}
+
+.vx-hm-stars {
+    display: flex;
+    gap: 8px;
+    margin-bottom: var(--vx-space-5);
+    font-size: 12px;
+    color: var(--vx-bone);
+}
+
+.vx-hm-review__by {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 14px;
+    margin-top: var(--vx-space-5);
+    font-style: normal;
+    font-size: var(--vx-fs-small);
+}
+
+.vx-hm-review__by cite {
+    font-style: normal;
+    font-weight: 500;
+    color: var(--vx-bone);
+}
+
+.vx-hm-review__by span {
+    letter-spacing: var(--vx-track-eyebrow);
+    text-transform: uppercase;
+    font-size: var(--vx-fs-eyebrow);
+    color: var(--vx-ash);
+}
+
+.vx-hm-reviews__row {
+    display: grid;
+    gap: var(--vx-space-6);
+}
+
+.vx-hm-review--card {
+    padding-top: var(--vx-space-5);
+    border-top: 1px solid var(--vx-hairline);
+}
+
+@media (min-width: 768px) {
+    .vx-hm-reviews__row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--vx-gutter);
+    }
+}
+
+/* =========================================================
+   8. BRAND PARTNERS
+   A still, ruled grid of monochrome bone marks. No carousel.
+   ========================================================= */
+.vx-hm-partners__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--vx-hairline);
+    border-left: 1px solid var(--vx-hairline);
+}
+
+.vx-hm-partners__grid li {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    padding: var(--vx-space-5);
+    border-right: 1px solid var(--vx-hairline);
+    border-bottom: 1px solid var(--vx-hairline);
+}
+
+.vx-hm-partners__grid img {
+    display: block;
+    width: min(100%, 120px);
+    height: auto;
+    filter: grayscale(1) invert(1);
+    opacity: 0.78;
+    transition: opacity var(--vx-dur-base) var(--vx-ease-out);
+}
+
+.vx-hm-partners__grid li:hover img {
+    opacity: 1;
+}
+
+@media (min-width: 768px) {
+    .vx-hm-partners__grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .vx-hm-partners__grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+}
+
+/* =========================================================
+   9. FINAL BOOKING
+   ========================================================= */
+.vx-hm-close {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: flex-end;
+    min-height: 92svh;
+    overflow: hidden;
+    color: var(--vx-bone);
+    background: var(--vx-crystal);
+}
+
+.vx-hm-close__media {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+}
+
+.vx-hm-close::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(0deg, rgba(10, 10, 11, 0.94) 0%, rgba(10, 10, 11, 0.5) 55%, rgba(10, 10, 11, 0.25) 100%),
+        linear-gradient(90deg, rgba(10, 10, 11, 0.6) 0%, rgba(10, 10, 11, 0) 70%);
+}
+
+.vx-hm-close__inner {
+    display: grid;
+    gap: var(--vx-space-6);
+    padding-block: clamp(96px, 14vw, 180px);
+}
+
+.vx-hm-close__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.vx-button--wa .vx-button__icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 10px;
+    vertical-align: -2px;
+}
+
+.vx-hm-visit {
+    display: grid;
+    gap: var(--vx-space-5);
+    margin: 0;
+    padding-top: var(--vx-space-5);
+    border-top: 1px solid var(--vx-hairline);
+}
+
+.vx-hm-visit dt {
+    margin-bottom: 6px;
+    font-size: var(--vx-fs-eyebrow);
+    letter-spacing: var(--vx-track-eyebrow);
+    text-transform: uppercase;
+    color: var(--vx-ash);
+}
+
+.vx-hm-visit dd {
+    margin: 0;
+    max-width: 44ch;
+    color: var(--vx-bone);
+    line-height: var(--vx-lh-body);
+}
+
+.vx-hm-visit a {
+    color: inherit;
+}
+
+@media (min-width: 1024px) {
+    .vx-hm-visit {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--vx-gutter);
+    }
+}
+
+/* =========================================================
+   Phone and tablet: the booking bar sits at the bottom edge,
+   so the hero controls lift above it.
+   ========================================================= */
+@media (max-width: 1023px) {
+    .vx-hm-hero__controls {
+        bottom: var(--vx-bar-h);
+    }
+
+    .vx-hm-slide__copy {
+        bottom: clamp(160px, 26vh, 210px);
+    }
+
+    .vx-hm-scroll-cue {
+        display: none;
+    }
+}
+
+@media (max-width: 767px) {
+    .vx-hm-hero {
+        min-height: 640px;
+    }
+
+    .vx-hm-slide__title {
+        font-size: clamp(2.5rem, 10.5vw, 3.25rem);
+    }
+
+    .vx-hm-hero__count {
+        font-size: 0.875rem;
+    }
+
+    .vx-hm-collage {
+        padding-bottom: 0;
+    }
+
+    .vx-hm-collage__inset {
+        position: relative;
+        width: 52%;
+        margin: -14vw 0 0 auto;
+        border-width: 6px;
+    }
+
+    .vx-hm-badge {
+        top: auto;
+        bottom: 12px;
+        left: 12px;
+        right: auto;
+    }
+}
+
+/* =========================================================
+   Reduced motion: no slide movement, no hover lift, no
+   footage autoplay (js/home.js shows the posters). Opacity
+   fades and the static layout remain.
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+    .vx-hm-slide,
+    .vx-hm-slide.is-active {
+        transition: none;
+    }
+
+    .vx-hm-slide.is-active .vx-hm-slide__media img {
+        animation: none;
+    }
+
+    .vx-hm-slide__eyebrow,
+    .vx-hm-slide__actions {
+        transition: none;
+    }
+
+    .vx-hm-hero[data-playing] .vx-hm-progress > span {
+        animation: none;
+    }
+
+    .vx-hm-tile,
+    .vx-hm-tile:hover,
+    .vx-hm-tile:focus-visible {
+        translate: none;
+        transition: none;
+    }
+
+    .vx-hm-services__frame img,
+    .vx-hm-svc__arrow {
+        transition: none;
+        transform: none;
+    }
+
+    .vx-hm-svc__arrow {
+        opacity: 1;
+    }
+}
