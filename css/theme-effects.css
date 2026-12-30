@@ -127,3 +127,8 @@
 .vx-svc-note {
     opacity: 1 !important;
 }
+
+/* 8. Readable price qualifier (Impeccable detect: undersized text below 11px) */
+.vx-menu-price .vx-op {
+    font-size: 11px !important;
+}
