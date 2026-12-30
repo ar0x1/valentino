@@ -1,323 +1,972 @@
-/*==================================================
-    VALENTINO X — GALLERY PAGE (additional styles)
-    Load AFTER css/style.css
-==================================================*/
+/* =========================================================
+   VALENTINO X · PORTFOLIO & GALLERY
+   A photography-led exhibition, built on the foundation tokens
+   and components. Phone is the base layout; tablet (768px) and
+   desktop (1024px) are composed separately, not scaled.
 
-/*==================================================
-    SCROLL HINT
-    (Small, premium nudge explaining the scroll-to-rotate
-    interaction. Sits low in the leftover space below the
-    focused card, fades out on its own once the visitor
-    starts scrolling — see gallery.js.)
-==================================================*/
+   Structure: intro, featured story (three layered photographs),
+   a filterable masonry of the collection, the six reels, and a
+   closing photograph. Every photograph appears once on the page.
 
-@keyframes vxHintBounce{
-    0%,100%{ transform:translateY(0); opacity:.75; }
-    50%{ transform:translateY(7px); opacity:1; }
+   Movement: js/foundation/motion.js handles reveals, word splits
+   and the mask reveal. js/gallery.js adds the filter transition,
+   the image viewer and a light drift. js/reels.js plays reels on
+   request only. Reduced motion shows final states, no transforms.
+   ========================================================= */
+
+.vx-pf-intro,
+.vx-pf-story,
+.vx-pf-works,
+.vx-pf-reels,
+.vx-pf-close {
+    position: relative;
 }
 
-/* Kept off desktop — the desktop gallery has plenty of visible
-   context and doesn't need the same nudge a narrow phone screen
-   does. */
-
-/*==================================================
-    INSTAGRAM "TRENDING" SECTION
-==================================================*/
-.vx-insta-section{
-    position:relative;
-    background:#0A0A0B;
-    padding:110px 0 100px;
-    overflow:hidden;
+.vx-pf h1,
+.vx-pf h2 {
+    font-family: var(--vx-font-display);
+    font-weight: 500;
+    margin: 0;
 }
 
-/* ambient floating orbs — same visual language as the rest of the site */
-.vx-insta-orb{
-    position:absolute;
-    z-index:0;
-    border-radius:50%;
-    pointer-events:none;
-    background:radial-gradient(circle, rgba(242,238,230, .16) 0%, rgba(242,238,230, 0) 70%);
-    animation:vxDrift 14s ease-in-out infinite;
-}
-.vx-insta-orb-1{ width:420px; height:420px; top:-160px; left:-140px; animation-duration:16s; }
-.vx-insta-orb-2{ width:300px; height:300px; bottom:-100px; right:-100px; animation-duration:13s; animation-delay:1s; }
-
-@keyframes vxDrift{
-    0%,100%{ transform:translateY(0) translateX(0); }
-    50%{ transform:translateY(-22px) translateX(14px); }
+.vx-pf a {
+    color: inherit;
 }
 
-.vx-insta-head{
-    position:relative;
-    z-index:2;
-    text-align:center;
-    max-width:640px;
-    margin:0 auto 60px;
+.vx-pf-body {
+    font-size: var(--vx-fs-body);
+    line-height: var(--vx-lh-body);
+    color: var(--vx-mist);
+    max-width: var(--vx-measure);
+    margin: 0;
 }
 
-.vx-insta-head .vx-eyebrow{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:8px;
+.vx-pf [hidden],
+.vx-pf-lb [hidden] {
+    display: none !important;
 }
 
-.vx-insta-head .vx-h2{
-    margin-bottom:16px;
+.vx-pf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--vx-space-3);
+    margin-top: var(--vx-space-6);
 }
 
-.vx-insta-sub{
-    font-family:Poppins,sans-serif;
-    color:var(--vx-text,#CFC9BE);
-    font-size:15.5px;
-    line-height:1.85;
-    opacity:.75;
-    margin:0;
+.vx-pf-head {
+    display: grid;
+    gap: var(--vx-space-3);
+    margin-bottom: var(--vx-space-7);
 }
 
-/*==================================================
-    REEL GRID
-==================================================*/
-.vx-insta-grid{
-    position:relative;
-    z-index:2;
-    display:grid;
-    grid-template-columns:repeat(3, 1fr);
-    gap:26px;
-    max-width:1140px;
-    margin:0 auto;
-    padding:0 15px;
+.vx-pf-h2 {
+    font-size: var(--vx-fs-h2);
+    line-height: var(--vx-lh-heading);
+    max-width: 22ch;
 }
 
-@media (max-width:991px) {
-    .vx-insta-grid{ grid-template-columns:repeat(2, 1fr); gap:20px; }
+.vx-pf-display {
+    font-family: var(--vx-font-display);
+    font-weight: 500;
+    font-size: var(--vx-fs-h2);
+    line-height: var(--vx-lh-heading);
+    max-width: 18ch;
+    margin: 0;
 }
 
-@media (max-width:575px) {
-    .vx-insta-grid{ grid-template-columns:repeat(2, 1fr); max-width:460px; gap:14px; }
+/* Image frames: a fixed ratio, the photograph fills it and drifts inside it */
+
+.vx-pf-par-box {
+    position: relative;
+    overflow: hidden;
+    background: var(--vx-graphite);
 }
 
-/*==================================================
-    REEL PREVIEW TILE — NATIVE VIDEO
-    (real .mp4 plays right in the grid; no popup,
-    no external embed — just a clean, premium card)
-==================================================*/
-.vx-reel-card{
-    position:relative;
-    display:block;
-    width:100%;
-    aspect-ratio:3 / 4;
-    border-radius:20px;
-    overflow:hidden;
-    border:1px solid rgba(242,238,230, .18);
-    background:#17171A;
-    padding:0;
-    cursor:pointer;
-    transition:transform .45s ease, border-color .45s ease, box-shadow .45s ease;
+.vx-pf-par {
+    position: absolute;
+    inset: -8% 0;
+    will-change: transform;
 }
 
-.vx-reel-card:hover,
-.vx-reel-card:focus-within{
-    transform:translateY(-8px);
-    border-color:var(--vx-purple);
-    box-shadow:0 28px 55px rgba(10,10,11, .45), 0 0 0 1px rgba(242,238,230, .15);
-    outline:none;
+.vx-pf-par img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
-.vx-reel-video{
-    position:absolute;
-    inset:0;
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    display:block;
-    background:#17171A;
-    transition:filter .5s ease;
+.vx-pf-cap {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--vx-space-1) var(--vx-space-4);
+    margin-top: var(--vx-space-4);
+    align-items: baseline;
 }
 
-/* subtle dim while paused so the play icon reads clearly;
-   once playing (see .vx-playing, toggled by reels.js) it clears */
-.vx-reel-card:not(.vx-playing) .vx-reel-video{
-    filter:brightness(.75);
+.vx-pf-cap__no {
+    font-size: var(--vx-fs-eyebrow);
+    letter-spacing: var(--vx-track-eyebrow);
+    color: var(--vx-smoke);
+    font-variant-numeric: tabular-nums;
 }
 
-.vx-reel-card:hover .vx-reel-video{
-    transform:scale(1.03);
+.vx-pf-cap__title {
+    font-family: var(--vx-font-display);
+    font-size: var(--vx-fs-h3);
+    line-height: 1.2;
+    color: var(--vx-bone);
 }
 
-/* permanent bottom gradient so text/badges stay legible */
-.vx-reel-card::after{
-    content:"";
-    position:absolute;
-    inset:0;
-    background:linear-gradient(180deg, rgba(10,10,11, 0) 42%, rgba(10,10,11, .88) 100%);
-    pointer-events:none;
-    z-index:1;
+.vx-pf-cap__desc {
+    grid-column: 2;
+    font-size: var(--vx-fs-small);
+    line-height: 1.6;
+    color: var(--vx-ash);
 }
 
-.vx-insta-tag{
-    position:absolute;
-    top:14px;
-    left:14px;
-    z-index:2;
-    display:flex;
-    align-items:center;
-    gap:6px;
-    padding:6px 12px;
-    border-radius:30px;
-    background:rgba(10,10,11, .55);
-    backdrop-filter:blur(6px);
-    font-family:Poppins,sans-serif;
-    font-size:10.5px;
-    font-weight:600;
-    letter-spacing:.6px;
-    color:#F2EEE6;
-    text-transform:uppercase;
+/* =========================================================
+   INTRODUCTION
+   ========================================================= */
+
+.vx-pf-intro {
+    padding-top: calc(var(--vx-header-h) + var(--vx-space-6));
+    padding-bottom: var(--vx-space-8);
 }
 
-.vx-insta-tag i{ color:var(--vx-purple); font-size:11px; }
-
-.vx-reel-play{
-    position:absolute;
-    top:50%;
-    left:50%;
-    z-index:2;
-    width:56px;
-    height:56px;
-    border-radius:50%;
-    transform:translate(-50%,-50%);
-    background:rgba(255,255,255,.12);
-    border:1.5px solid rgba(255,255,255,.65);
-    backdrop-filter:blur(6px);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    opacity:1;
-    transition:opacity .4s ease, transform .4s ease, background .4s ease, border-color .4s ease;
-    pointer-events:none;
+.vx-pf-intro__grid {
+    display: grid;
+    gap: var(--vx-space-7);
 }
 
-.vx-reel-play i{
-    color:#F2EEE6;
-    font-size:18px;
-    margin-left:3px;
-    transition:.4s;
+.vx-pf-crumb ol {
+    display: flex;
+    gap: var(--vx-space-3);
+    list-style: none;
+    margin: 0 0 var(--vx-space-6);
+    padding: 0;
+    font-size: var(--vx-fs-eyebrow);
+    letter-spacing: var(--vx-track-eyebrow);
+    text-transform: uppercase;
+    color: var(--vx-ash);
 }
 
-/* hidden once the reel is actually playing (see reels.js) */
-.vx-reel-card.vx-playing .vx-reel-play{
-    opacity:0;
-    transform:translate(-50%,-50%) scale(.8);
+.vx-pf-crumb li + li::before {
+    content: "/";
+    margin-right: var(--vx-space-3);
+    color: var(--vx-smoke);
 }
 
-.vx-reel-card:hover .vx-reel-play{
-    background:var(--vx-gold-gradient, var(--vx-purple));
-    border-color:var(--vx-purple);
+.vx-pf-crumb a {
+    text-decoration: none;
 }
 
-.vx-reel-card:hover .vx-reel-play i{
-    color:var(--vx-dark);
+.vx-pf-intro__copy {
+    display: grid;
+    gap: var(--vx-space-5);
+    justify-items: start;
 }
 
-/*==================================================
-    SOUND TOGGLE
-    (every reel autoplays muted; tap/click this to
-    unmute — unmuting one reel re-mutes any other
-    that was previously unmuted, handled in reels.js)
-==================================================*/
-.vx-reel-sound{
-    position:absolute;
-    top:14px;
-    right:14px;
-    z-index:3;
-    width:34px;
-    height:34px;
-    border-radius:50%;
-    border:1px solid rgba(255,255,255,.35);
-    background:rgba(10,10,11, .55);
-    backdrop-filter:blur(6px);
-    color:#F2EEE6;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:12.5px;
-    cursor:pointer;
-    transition:.35s;
+.vx-pf-intro__title {
+    font-size: clamp(3rem, 2rem + 4.4vw, 6.25rem);
+    line-height: var(--vx-lh-display);
+    letter-spacing: -0.012em;
 }
 
-.vx-reel-sound:hover{
-    background:var(--vx-gold-gradient, var(--vx-purple));
-    color:var(--vx-dark);
-    border-color:var(--vx-purple);
+.vx-pf-intro__photo {
+    margin: 0;
 }
 
-.vx-reel-card.vx-unmuted .vx-reel-sound{
-    background:var(--vx-gold-gradient, var(--vx-purple));
-    color:var(--vx-dark);
-    border-color:var(--vx-purple);
+.vx-pf-intro__frame {
+    aspect-ratio: 4 / 5;
+    width: 100%;
 }
 
-@media (max-width:575px) {
-    .vx-reel-play{ width:44px; height:44px; }
-    .vx-reel-play i{ font-size:14px; }
-    
-    .vx-insta-tag{ font-size:9.5px; padding:5px 10px; }
-    .vx-reel-sound{ width:30px; height:30px; font-size:11px; top:10px; right:10px; }
+/* =========================================================
+   FEATURED STORY
+   Phone: three photographs in a single staggered column.
+   ========================================================= */
+
+.vx-pf-story {
+    padding-block: var(--vx-section-y);
+    border-top: 1px solid var(--vx-hairline);
 }
 
-/*==================================================
-    FOLLOW CTA
-==================================================*/
-.vx-insta-follow{
-    position:relative;
-    z-index:2;
-    text-align:center;
-    margin-top:58px;
+.vx-pf-feat {
+    display: grid;
+    gap: var(--vx-space-8);
 }
 
-.vx-insta-follow-btn{
-    display:inline-flex;
-    align-items:center;
-    gap:12px;
-    padding:17px 40px;
-    color:#F2EEE6;
-    border:2px solid var(--vx-purple);
-    text-decoration:none !important;
-    font-family:Poppins,sans-serif;
-    font-weight:600;
-    font-size:14.5px;
-    letter-spacing:.3px;
-    border-radius:50px;
-    background:rgba(242,238,230, .12);
-    backdrop-filter:blur(10px);
-    transition:.4s;
+.vx-pf-feat > figure {
+    margin: 0;
 }
 
-.vx-insta-follow-btn i.fa-instagram{
-    font-size:18px;
-    color:var(--vx-purple);
-    transition:.4s;
+.vx-pf-feat__a .vx-pf-feat__frame,
+.vx-pf-feat__c .vx-pf-feat__frame {
+    aspect-ratio: 4 / 5;
 }
 
-.vx-insta-follow-btn i.fa-arrow-right{
-    font-size:13px;
-    transition:transform .4s ease;
+.vx-pf-feat__b .vx-pf-feat__frame {
+    aspect-ratio: 3 / 4;
 }
 
-.vx-insta-follow-btn:hover{
-    background:var(--vx-gold-gradient, var(--vx-purple));
-    color:var(--vx-dark);
-    transform:translateY(-3px);
-    box-shadow:0 18px 40px rgba(242,238,230, .25);
+.vx-pf-feat__b {
+    width: 82%;
+    justify-self: end;
 }
 
-.vx-insta-follow-btn:hover i.fa-instagram{ color:var(--vx-dark); }
-.vx-insta-follow-btn:hover i.fa-arrow-right{ transform:translateX(4px); }
+.vx-pf-feat__c {
+    width: 82%;
+}
 
-@media (max-width:767px) {
-    /* Extra top padding so there's clear breathing room after the
-       gallery section's own new bottom padding (see style.css),
-       instead of the Instagram heading crowding right in. */
-    .vx-insta-section{ padding:110px 0 70px; }
-    .vx-insta-head{ margin-bottom:42px; }
+/* =========================================================
+   WORKS: FILTERS AND MASONRY
+   ========================================================= */
+
+.vx-pf-works {
+    padding-block: var(--vx-section-y);
+    border-top: 1px solid var(--vx-hairline);
+}
+
+.vx-pf-head--split {
+    align-items: end;
+}
+
+.vx-pf-count {
+    margin: 0;
+    font-size: var(--vx-fs-small);
+    letter-spacing: var(--vx-track-eyebrow);
+    text-transform: uppercase;
+    color: var(--vx-ash);
+    font-variant-numeric: tabular-nums;
+}
+
+.vx-pf-filters {
+    display: flex;
+    gap: var(--vx-space-6);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    border-bottom: 1px solid var(--vx-hairline);
+    margin-bottom: var(--vx-space-7);
+}
+
+.vx-pf-filters::-webkit-scrollbar {
+    display: none;
+}
+
+.vx-pf-filter {
+    appearance: none;
+    flex: none;
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--vx-space-2);
+    min-height: 44px;
+    padding: var(--vx-space-3) 0 var(--vx-space-2);
+    background: none;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    font: inherit;
+    color: var(--vx-ash);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color var(--vx-dur-fast) var(--vx-ease-out), border-color var(--vx-dur-base) var(--vx-ease-out);
+}
+
+.vx-pf-filter__name {
+    font-family: var(--vx-font-display);
+    font-size: var(--vx-fs-h3);
+    line-height: 1.1;
+}
+
+.vx-pf-filter__count {
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--vx-smoke);
+}
+
+.vx-pf-filter:hover,
+.vx-pf-filter:focus-visible {
+    color: var(--vx-mist);
+}
+
+.vx-pf-filter.is-active {
+    color: var(--vx-bone);
+    border-bottom-color: var(--vx-bone);
+}
+
+.vx-pf-filter:focus-visible,
+.vx-pf-tile__open:focus-visible,
+.vx-pf-reel__play:focus-visible,
+.vx-pf-reel__sound:focus-visible,
+.vx-pf-textlink:focus-visible,
+.vx-pf-lb__btn:focus-visible,
+.vx-pf-lb__close:focus-visible {
+    outline: 2px solid var(--vx-bone);
+    outline-offset: 4px;
+}
+
+/* Masonry: CSS columns keep the flow natural and reflow on filter */
+
+.vx-pf-masonry {
+    column-count: 2;
+    column-gap: var(--vx-space-4);
+}
+
+.vx-pf-tile {
+    display: block;
+    break-inside: avoid;
+    margin: 0 0 var(--vx-space-6);
+    transition: opacity var(--vx-dur-base) var(--vx-ease-out), transform var(--vx-dur-base) var(--vx-ease-out);
+}
+
+.vx-pf-tile.is-leaving {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+}
+
+.vx-pf-tile.is-entering {
+    animation: vx-pf-in var(--vx-dur-slow) var(--vx-ease-out) both;
+    animation-delay: calc(var(--pf-i, 0) * 60ms);
+}
+
+@keyframes vx-pf-in {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.vx-pf-tile__open {
+    appearance: none;
+    display: block;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    cursor: zoom-in;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+}
+
+.vx-pf-tile__frame {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    background: var(--vx-graphite);
+}
+
+.vx-pf-tile--4x5 .vx-pf-tile__frame {
+    aspect-ratio: 4 / 5;
+}
+
+.vx-pf-tile--3x4 .vx-pf-tile__frame {
+    aspect-ratio: 3 / 4;
+}
+
+.vx-pf-tile--1x1 .vx-pf-tile__frame {
+    aspect-ratio: 1 / 1;
+}
+
+.vx-pf-tile--2x3 .vx-pf-tile__frame {
+    aspect-ratio: 2 / 3;
+}
+
+/* Loading state: a graphite field, then the photograph fades in once decoded */
+
+.vx-pf-tile__frame img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity var(--vx-dur-slow) var(--vx-ease-out), transform 1.2s var(--vx-ease-out);
+}
+
+.vx-pf-tile__frame img.is-loaded {
+    opacity: 1;
+}
+
+.vx-pf-tile__frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 60%, rgba(10, 10, 11, 0.35));
+    opacity: 0;
+    transition: opacity var(--vx-dur-base) var(--vx-ease-out);
+    pointer-events: none;
+}
+
+.vx-pf-tile__cap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--vx-space-1);
+    padding-top: var(--vx-space-3);
+    border-bottom: 1px solid var(--vx-hairline);
+    padding-bottom: var(--vx-space-3);
+}
+
+.vx-pf-tile__title {
+    font-family: var(--vx-font-display);
+    font-size: 1.0625rem;
+    line-height: 1.25;
+    color: var(--vx-bone);
+}
+
+.vx-pf-tile__cat {
+    flex: none;
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--vx-ash);
+}
+
+/* =========================================================
+   REELS
+   Nine by sixteen frames, two columns on phone, three from tablet.
+   The video loads only when someone presses play.
+   ========================================================= */
+
+.vx-pf-reels {
+    padding-block: var(--vx-section-y);
+    border-top: 1px solid var(--vx-hairline);
+}
+
+.vx-pf-textlink {
+    justify-self: start;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    font-size: var(--vx-fs-button);
+    letter-spacing: var(--vx-track-button);
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--vx-bone);
+    border-bottom: 1px solid var(--vx-bone);
+}
+
+.vx-pf-reels__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--vx-space-5) var(--vx-space-4);
+}
+
+.vx-pf-reel {
+    margin: 0;
+}
+
+.vx-pf-reel__frame {
+    position: relative;
+    aspect-ratio: 9 / 16;
+    overflow: hidden;
+    background: var(--vx-graphite);
+}
+
+.vx-pf-reel__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.vx-pf-reel__play {
+    position: absolute;
+    inset: 0;
+    appearance: none;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    cursor: pointer;
+    color: var(--vx-bone);
+}
+
+.vx-pf-reel__glyph {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 56px;
+    height: 56px;
+    margin: -28px 0 0 -28px;
+    border: 1px solid rgba(242, 238, 230, 0.6);
+    border-radius: 50%;
+    background: rgba(10, 10, 11, 0.35);
+    transition: background var(--vx-dur-base) var(--vx-ease-out), opacity var(--vx-dur-base) var(--vx-ease-out);
+}
+
+.vx-pf-reel__glyph::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 52%;
+    width: 0;
+    height: 0;
+    transform: translate(-50%, -50%);
+    border-style: solid;
+    border-width: 8px 0 8px 13px;
+    border-color: transparent transparent transparent var(--vx-bone);
+}
+
+.vx-pf-reel.is-playing .vx-pf-reel__glyph {
+    opacity: 0;
+}
+
+.vx-pf-reel__play:hover .vx-pf-reel__glyph,
+.vx-pf-reel__play:focus-visible .vx-pf-reel__glyph {
+    background: rgba(10, 10, 11, 0.6);
+}
+
+.vx-pf-reel.is-playing .vx-pf-reel__play:hover .vx-pf-reel__glyph {
+    opacity: 0.9;
+}
+
+.vx-pf-reel__sound {
+    position: absolute;
+    right: var(--vx-space-3);
+    bottom: var(--vx-space-3);
+    min-height: 44px;
+    padding: 0 var(--vx-space-3);
+    appearance: none;
+    background: rgba(10, 10, 11, 0.7);
+    border: 1px solid var(--vx-hairline-strong);
+    border-radius: 0;
+    color: var(--vx-bone);
+    font: inherit;
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.vx-pf-reel__sound[aria-pressed="true"] {
+    background: var(--vx-bone);
+    color: var(--vx-crystal);
+}
+
+.vx-pf-reel__meta {
+    display: flex;
+    gap: var(--vx-space-3);
+    align-items: baseline;
+    margin: var(--vx-space-3) 0 0;
+    font-family: var(--vx-font-display);
+    font-size: 1.0625rem;
+    color: var(--vx-bone);
+}
+
+.vx-pf-reel__no {
+    font-family: var(--vx-font-ui);
+    font-size: var(--vx-fs-eyebrow);
+    letter-spacing: var(--vx-track-eyebrow);
+    color: var(--vx-smoke);
+    font-variant-numeric: tabular-nums;
+}
+
+.vx-pf-note {
+    margin: var(--vx-space-7) 0 0;
+    max-width: 62ch;
+    font-size: var(--vx-fs-small);
+    line-height: 1.7;
+    color: var(--vx-ash);
+}
+
+/* =========================================================
+   CLOSING
+   ========================================================= */
+
+.vx-pf-close {
+    position: relative;
+    overflow: hidden;
+    min-height: 88vh;
+    display: flex;
+    align-items: flex-end;
+    border-top: 1px solid var(--vx-hairline);
+}
+
+.vx-pf-close__media {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.vx-pf-close__media .vx-pf-par {
+    inset: -8% 0;
+}
+
+.vx-pf-close__media img {
+    object-position: 50% 45%;
+}
+
+.vx-pf-close__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, var(--vx-crystal) 8%, rgba(10, 10, 11, 0.55) 60%, rgba(10, 10, 11, 0.3));
+}
+
+.vx-pf-close__inner {
+    position: relative;
+    padding-block: var(--vx-section-y);
+    display: grid;
+    gap: var(--vx-space-5);
+}
+
+/* =========================================================
+   IMAGE VIEWER
+   Native dialog: focus stays inside, Escape closes it.
+   ========================================================= */
+
+.vx-pf-lb {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgba(10, 10, 11, 0.97);
+    color: var(--vx-bone);
+}
+
+.vx-pf-lb::backdrop {
+    background: rgba(10, 10, 11, 0.97);
+}
+
+.vx-pf-lb[open] {
+    display: block;
+    animation: vx-pf-lb-in var(--vx-dur-slow) var(--vx-ease-out) both;
+}
+
+.vx-pf-lb.is-closing {
+    animation: vx-pf-lb-out 0.32s var(--vx-ease-inout) both;
+}
+
+@keyframes vx-pf-lb-in {
+    from {
+        opacity: 0;
+        transform: scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes vx-pf-lb-out {
+    from {
+        opacity: 1;
+        transform: none;
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.985);
+    }
+}
+
+.vx-pf-lb__stage {
+    height: 100%;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: var(--vx-space-4);
+    padding: var(--vx-space-4) var(--vx-space-4) var(--vx-space-5);
+    box-sizing: border-box;
+}
+
+.vx-pf-lb__bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.vx-pf-lb__count {
+    margin: 0;
+    font-size: var(--vx-fs-small);
+    letter-spacing: var(--vx-track-eyebrow);
+    color: var(--vx-ash);
+    font-variant-numeric: tabular-nums;
+}
+
+.vx-pf-lb__close {
+    appearance: none;
+    min-height: 44px;
+    padding: 0 var(--vx-space-4);
+    background: none;
+    border: 1px solid var(--vx-hairline-strong);
+    border-radius: 0;
+    color: var(--vx-bone);
+    font: inherit;
+    font-size: var(--vx-fs-button);
+    letter-spacing: var(--vx-track-button);
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.vx-pf-lb__figure {
+    margin: 0;
+    min-height: 0;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    justify-items: center;
+    align-items: center;
+    gap: var(--vx-space-3);
+}
+
+.vx-pf-lb__img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    min-height: 0;
+    object-fit: contain;
+    transition: opacity var(--vx-dur-base) var(--vx-ease-out);
+}
+
+.vx-pf-lb__img.is-swapping {
+    opacity: 0;
+}
+
+.vx-pf-lb__cap {
+    text-align: center;
+    max-width: 60ch;
+}
+
+.vx-pf-lb__title {
+    margin: 0;
+    font-family: var(--vx-font-display);
+    font-size: var(--vx-fs-h3);
+    line-height: 1.2;
+    color: var(--vx-bone);
+}
+
+.vx-pf-lb__desc {
+    margin: var(--vx-space-2) 0 0;
+    font-size: var(--vx-fs-small);
+    color: var(--vx-ash);
+}
+
+.vx-pf-lb__nav {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--vx-space-4);
+}
+
+.vx-pf-lb__btn {
+    appearance: none;
+    min-height: 48px;
+    flex: 1;
+    max-width: 200px;
+    padding: 0 var(--vx-space-4);
+    background: none;
+    border: 1px solid var(--vx-hairline-strong);
+    border-radius: 0;
+    color: var(--vx-bone);
+    font: inherit;
+    font-size: var(--vx-fs-button);
+    letter-spacing: var(--vx-track-button);
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.vx-pf-lb__btn:hover {
+    border-color: var(--vx-bone);
+}
+
+.vx-pf-lb__btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+html.vx-pf-locked {
+    overflow: hidden;
+}
+
+/* =========================================================
+   TABLET (768px and up)
+   ========================================================= */
+
+@media (min-width: 768px) {
+    .vx-pf-tile__cap {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: baseline;
+    }
+
+    .vx-pf-masonry {
+        column-count: 3;
+        column-gap: var(--vx-space-5);
+    }
+
+    .vx-pf-reels__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .vx-pf-head--split {
+        grid-template-columns: minmax(0, 1fr) auto;
+        justify-content: space-between;
+    }
+
+    .vx-pf-feat {
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+        align-items: start;
+    }
+
+    .vx-pf-feat__a {
+        grid-column: 1 / span 5;
+    }
+
+    .vx-pf-feat__b {
+        grid-column: 6 / span 3;
+        width: auto;
+        margin-top: 22%;
+    }
+
+    .vx-pf-feat__c {
+        grid-column: 3 / span 4;
+        width: auto;
+        margin-top: -6%;
+    }
+
+    .vx-pf-intro__grid {
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+        align-items: end;
+    }
+
+    .vx-pf-intro__copy {
+        grid-column: 1 / span 5;
+    }
+
+    .vx-pf-intro__photo {
+        grid-column: 6 / span 3;
+    }
+}
+
+/* =========================================================
+   DESKTOP (1024px and up)
+   ========================================================= */
+
+@media (min-width: 1024px) {
+    .vx-pf-intro {
+        padding-bottom: var(--vx-section-y);
+    }
+
+    .vx-pf-intro__grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: var(--vx-space-6);
+    }
+
+    .vx-pf-intro__copy {
+        grid-column: 1 / span 7;
+    }
+
+    .vx-pf-intro__photo {
+        grid-column: 9 / span 4;
+    }
+
+    .vx-pf-feat {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: var(--vx-space-6);
+    }
+
+    .vx-pf-feat__a {
+        grid-column: 1 / span 6;
+    }
+
+    .vx-pf-feat__b {
+        grid-column: 8 / span 4;
+        margin-top: 24%;
+    }
+
+    .vx-pf-feat__c {
+        grid-column: 3 / span 5;
+        margin-top: -4%;
+    }
+
+    .vx-pf-masonry {
+        column-gap: var(--vx-space-6);
+    }
+
+    .vx-pf-tile {
+        margin-bottom: var(--vx-space-7);
+    }
+
+    .vx-pf-filters {
+        flex-wrap: wrap;
+        overflow: visible;
+        gap: var(--vx-space-6) var(--vx-space-7);
+    }
+
+    .vx-pf-reels__grid {
+        gap: var(--vx-space-6);
+    }
+
+    .vx-pf-reel__meta {
+        font-size: var(--vx-fs-h3);
+    }
+
+    .vx-pf-lb__stage {
+        padding: var(--vx-space-5) var(--vx-space-7) var(--vx-space-6);
+    }
+
+    .vx-pf-lb__nav {
+        justify-content: center;
+        gap: var(--vx-space-6);
+    }
+}
+
+/* Hover movement only where a pointer exists */
+
+@media (hover: hover) and (pointer: fine) {
+    .vx-pf-tile__open:hover .vx-pf-tile__frame img {
+        transform: scale(1.03);
+    }
+
+    .vx-pf-tile__open:hover .vx-pf-tile__frame::after {
+        opacity: 1;
+    }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   Final states only: no transforms, drift, zoom, entrance
+   animations or dialog animation. Colour changes stay.
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .vx-pf-tile,
+    .vx-pf-tile.is-leaving,
+    .vx-pf-tile.is-entering,
+    .vx-pf-tile__frame img,
+    .vx-pf-tile__open:hover .vx-pf-tile__frame img,
+    .vx-pf-lb[open],
+    .vx-pf-lb.is-closing,
+    .vx-pf-lb__img,
+    .vx-pf-par,
+    .vx-pf-filter,
+    .vx-pf-reel__glyph {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+    }
+
+    .vx-pf-tile.is-leaving {
+        opacity: 0;
+    }
+
+    .vx-pf-tile__frame img {
+        opacity: 1;
+    }
 }
