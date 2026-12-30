@@ -1,0 +1,338 @@
+/* =========================================================
+   VALENTINO X · BASE
+   Document defaults, typography, links, focus, layout grid.
+   Depends on tokens.css only.
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: var(--vx-header-h);
+    background: var(--vx-crystal);
+    color: var(--vx-bone);
+}
+
+body {
+    margin: 0;
+    background: var(--vx-crystal);
+    color: var(--vx-mist);
+    font-family: var(--vx-font-ui);
+    font-size: var(--vx-fs-body);
+    line-height: var(--vx-lh-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+}
+
+@media (max-width: 1023px) {
+    body {
+        padding-bottom: var(--vx-bar-h);
+    }
+}
+
+/* Headings: the display face, bone, tight tracking */
+h1,
+h2,
+h3,
+h4 {
+    margin: 0;
+    font-family: var(--vx-font-display);
+    font-weight: 500;
+    color: var(--vx-bone);
+    letter-spacing: -0.02em;
+}
+
+h1 {
+    font-size: var(--vx-fs-h1);
+    line-height: var(--vx-lh-display);
+}
+
+h2 {
+    font-size: var(--vx-fs-h2);
+    line-height: var(--vx-lh-heading);
+}
+
+h3 {
+    font-size: var(--vx-fs-h3);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+
+h4 {
+    font-family: var(--vx-font-ui);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img,
+video {
+    max-width: 100%;
+    height: auto;
+}
+
+:focus-visible {
+    outline: 2px solid var(--vx-bone);
+    outline-offset: 3px;
+}
+
+::selection {
+    background: var(--vx-bone);
+    color: var(--vx-crystal);
+}
+
+/* Skip link: first Tab stop on every page */
+.vx-skip {
+    position: fixed;
+    top: -120px;
+    left: var(--vx-space-4);
+    z-index: calc(var(--vx-z-loader) + 1);
+    padding: var(--vx-space-3) var(--vx-space-5);
+    background: var(--vx-bone);
+    color: var(--vx-crystal);
+    font-size: var(--vx-fs-small);
+    letter-spacing: var(--vx-track-button);
+    text-transform: uppercase;
+}
+
+.vx-skip:focus {
+    top: var(--vx-space-4);
+}
+
+.vx-anchor {
+    display: block;
+    height: 0;
+}
+
+.vx-visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Layout: container and 4 / 8 / 12 column grid */
+.vx-container {
+    width: 100%;
+    max-width: calc(var(--vx-max) + 2 * var(--vx-margin));
+    margin-inline: auto;
+    padding-inline: 20px;
+}
+
+@media (min-width: 768px) {
+    .vx-container {
+        padding-inline: 40px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .vx-container {
+        padding-inline: var(--vx-margin);
+    }
+}
+
+.vx-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--vx-gutter);
+}
+
+@media (min-width: 768px) {
+    .vx-grid {
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .vx-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+}
+
+.vx-span-full {
+    grid-column: 1 / -1;
+}
+
+@media (min-width: 768px) {
+    .vx-md-span-4 {
+        grid-column: span 4;
+    }
+
+    .vx-md-span-8 {
+        grid-column: span 8;
+    }
+
+    .vx-md-span-full {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (min-width: 1024px) {
+    .vx-lg-span-4 {
+        grid-column: span 4;
+    }
+
+    .vx-lg-span-5 {
+        grid-column: span 5;
+    }
+
+    .vx-lg-span-6 {
+        grid-column: span 6;
+    }
+
+    .vx-lg-span-7 {
+        grid-column: span 7;
+    }
+
+    .vx-lg-span-8 {
+        grid-column: span 8;
+    }
+
+    .vx-lg-span-12 {
+        grid-column: 1 / -1;
+    }
+
+    .vx-lg-start-2 {
+        grid-column-start: 2;
+    }
+
+    .vx-lg-start-7 {
+        grid-column-start: 7;
+    }
+
+    .vx-lg-start-8 {
+        grid-column-start: 8;
+    }
+}
+
+/* Sections */
+.vx-section {
+    padding-block: var(--vx-section-y);
+}
+
+.vx-section--tight {
+    padding-block: var(--vx-space-9);
+}
+
+@media (max-width: 767px) {
+    .vx-section {
+        padding-block: 72px;
+    }
+
+    .vx-section--tight {
+        padding-block: 56px;
+    }
+}
+
+.vx-measure {
+    max-width: var(--vx-measure);
+}
+
+/* Page entrance: a short fade on inner pages, skipped under reduced motion */
+.vx-js body {
+    animation: vx-page-in 0.6s var(--vx-ease-out) backwards;
+}
+
+@keyframes vx-page-in {
+    from {
+        opacity: 0;
+    }
+}
+
+/* Page transitions. One duration and one easing for every page.
+   Browsers with cross-document View Transitions: the outgoing page
+   lifts and fades, the incoming page is revealed from the top. The
+   header, booking bar and WhatsApp button are named, so they stay still
+   across the change. Browsers without it: a short fade (html.vx-leaving,
+   set by core.js) and then a normal navigation. */
+html.vx-leaving body {
+    opacity: 0;
+    transition: opacity var(--vx-dur-fast) var(--vx-ease-inout);
+}
+
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root) {
+    animation: vx-page-out var(--vx-dur-page) var(--vx-ease-inout) both;
+}
+
+::view-transition-new(root) {
+    animation: vx-page-in var(--vx-dur-page) var(--vx-ease-out) both;
+}
+
+@keyframes vx-page-out {
+    from {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+    to {
+        opacity: 0;
+        transform: translate3d(0, -2%, 0);
+    }
+}
+
+@keyframes vx-page-in {
+    from {
+        opacity: 0;
+        clip-path: inset(6% 0 0 0);
+    }
+    to {
+        opacity: 1;
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+/* Native smooth scrolling for anchors and jumps. Only where motion is welcome. */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+/* Overflow prevention: sections and the footer clip their own overflow.
+   `clip` (unlike `hidden`) does not make a scroll container, so sticky
+   elements such as the home service panels keep working. */
+section,
+footer {
+    overflow-x: clip;
+}
+
+/* Reduced motion, site-wide: animations and transitions end on their final
+   frame at once, including legacy infinite loops. Specific rules in the
+   foundation files still set the static state explicitly. */
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(*),
+    ::view-transition-new(*),
+    ::view-transition-group(*) {
+        animation: none !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+        scroll-behavior: auto !important;
+    }
+}

@@ -1,207 +1,342 @@
-/*==================================================
-    VALENTINO X — GALLERY CAROUSEL (stacked fan)
-    Vanilla-JS port of the CarouselStacked component:
-    drag / swipe / flick, spring settle, wrap-around,
-    plus manual changer (arrows, keyboard, thumbnails).
-==================================================*/
+/* =========================================================
+   VALENTINO X · PORTFOLIO & GALLERY
+   Plain JavaScript, no libraries. Runs after the foundation
+   scripts (core, nav, motion), so VX is already defined.
+   - Filters: All Work, Hair, Bridal & Makeup, Beauty, Salon &
+     Team. Leaving tiles fade out, then the matching tiles enter
+     with a short stagger. Counts and the viewer follow the filter.
+   - Loading state: a photograph fades in once it has decoded.
+   - Image viewer: native <dialog> (focus stays inside, Escape
+     closes). Previous and next with buttons, arrow keys and a
+     horizontal swipe. Click on the backdrop closes. Scroll locks.
+   - Light drift on the photographs in the frames (desktop and
+     tablet only). Reduced motion turns all movement off.
+   ========================================================= */
 (function () {
     "use strict";
 
-    var stage = document.getElementById("vxGcStage");
-    if (!stage) return;
+    var VX = window.VX || {};
+    var onDestroy = VX.onDestroy || function () {};
+    var reduced = !!VX.reduced;
+    var root = document.documentElement;
 
-    var cards   = Array.prototype.slice.call(stage.querySelectorAll(".vx-gc-card"));
-    var total   = cards.length;
-    if (!total) return;
+    var grid = document.querySelector("[data-pf-grid]");
+    var tiles = Array.prototype.slice.call(document.querySelectorAll("[data-pf-tile]"));
+    var filterBtns = Array.prototype.slice.call(document.querySelectorAll("[data-pf-filter]"));
+    var countEl = document.querySelector("[data-pf-count]");
 
-    var shades  = cards.map(function (c) { return c.querySelector(".vx-gc-shade"); });
+    /* ---------- Loading state ---------- */
 
-
-    /* ---------- responsive config (same values as the React component) ---------- */
-    function getConfig(w) {
-        if (w < 640)  return { dist: 120, velDiv: 500, sens: 180, x: 80,  y: 18, rot: 8,  scale: 0.06 };
-        if (w < 1024) return { dist: 160, velDiv: 650, sens: 220, x: 120, y: 28, rot: 10, scale: 0.09 };
-        return            { dist: 200, velDiv: 800, sens: 250, x: 185, y: 40, rot: 12, scale: 0.12 };
-    }
-    var config = getConfig(window.innerWidth);
-
-    /* ---------- state ---------- */
-    var progress = 0;      // current (float) position
-    var goal = 0;          // where the spring is heading
-    var vel = 0;           // spring velocity
-    var raf = 0, lastT = 0;
-    var active = -1;
-
-    var dragging = false, startX = 0, lastX = 0, startProgress = 0, tapCard = null, samples = [];
-
-    function wrapDiff(i, p) {
-        var d = (i - p) % total;
-        if (d > total / 2)  d -= total;
-        if (d < -total / 2) d += total;
-        return d;
-    }
-    function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
-
-    /* ---------- render ---------- */
-    function render() {
-        for (var i = 0; i < total; i++) {
-            var card = cards[i];
-            var o  = wrapDiff(i, progress);
-            var ao = Math.abs(o);
-
-            if (ao > 4.4) {
-                if (card.style.visibility !== "hidden") card.style.visibility = "hidden";
-                continue;
-            }
-            if (card.style.visibility === "hidden") card.style.visibility = "";
-
-            var x   = o * config.x;
-            var y   = ao < 0.05 ? 0 : ao * config.y;
-            var rot = ao < 0.05 ? 0 : o * config.rot;
-            var s   = Math.max(0.55, 1 - ao * config.scale);
-            var op  = ao <= 3 ? 1 : Math.max(0, 1 - (ao - 3) / 1.3);
-
-            card.style.transform = "translate3d(" + x.toFixed(2) + "px," + y.toFixed(2) + "px,0) rotate(" + rot.toFixed(2) + "deg) scale(" + s.toFixed(4) + ")";
-            card.style.opacity = op.toFixed(3);
-            card.style.zIndex = Math.round(100 - ao * 10);
-
-            shades[i].style.opacity = Math.min(0.7, ao * 0.25).toFixed(3);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-pf-img], .vx-pf-par img"), function (img) {
+        var mark = function () { img.classList.add("is-loaded"); };
+        if (img.complete && img.naturalWidth > 0) {
+            mark();
+        } else {
+            img.addEventListener("load", mark, { once: true });
+            img.addEventListener("error", function () { img.classList.add("is-loaded"); }, { once: true });
         }
+    });
 
-        var idx = ((Math.round(progress) % total) + total) % total;
-        if (idx !== active) setActive(idx);
-    }
+    /* ---------- Filters ---------- */
 
-    /* ---------- active-image UI ---------- */
-    function pad(n) { return n < 10 ? "0" + n : "" + n; }
+    var current = "all";
+    var swapTimer = null;
 
-    function setActive(idx) {
-        var first = active === -1;
-        active = idx;
-
-        for (var i = 0; i < total; i++) cards[i].classList.toggle("is-active", i === idx);
-
-    }
-
-    /* ---------- spring animation (stiffness 200, damping 30, mass 1) ---------- */
-    function tick(t) {
-        var dt = Math.min(0.034, (t - lastT) / 1000 || 0.016);
-        lastT = t;
-
-        var steps = 2, h = dt / steps;
-        for (var n = 0; n < steps; n++) {
-            var force = -200 * (progress - goal) - 30 * vel;
-            vel += force * h;
-            progress += vel * h;
+    function updateCount(n) {
+        if (countEl) {
+            countEl.textContent = n + (n === 1 ? " work" : " works");
         }
+    }
 
-        if (Math.abs(progress - goal) < 0.0008 && Math.abs(vel) < 0.01) {
-            progress = goal; vel = 0; raf = 0;
-            render();
+    function applyFilter(cat) {
+        if (cat === current) {
             return;
         }
-        render();
-        raf = requestAnimationFrame(tick);
+        current = cat;
+
+        filterBtns.forEach(function (btn) {
+            var on = btn.getAttribute("data-pf-filter") === cat;
+            btn.classList.toggle("is-active", on);
+            btn.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+
+        var show = [];
+        var hide = [];
+        tiles.forEach(function (t) {
+            var match = cat === "all" || t.getAttribute("data-cat") === cat;
+            (match ? show : hide).push(t);
+        });
+
+        var swap = function () {
+            swapTimer = null;
+            hide.forEach(function (t) {
+                t.classList.remove("is-leaving", "is-entering");
+                t.hidden = true;
+            });
+            show.forEach(function (t) {
+                t.hidden = false;
+                t.classList.remove("is-leaving");
+                if (!reduced) {
+                    t.classList.remove("is-entering");
+                    void t.offsetWidth; // restart the entrance
+                    t.classList.add("is-entering");
+                }
+            });
+            updateCount(show.length);
+        };
+
+        if (swapTimer) {
+            clearTimeout(swapTimer);
+            swapTimer = null;
+        }
+        // Clear any leftover leaving state before deciding what leaves now
+        tiles.forEach(function (t) { t.classList.remove("is-leaving"); });
+
+        if (reduced || hide.length === 0) {
+            swap();
+        } else {
+            hide.forEach(function (t) {
+                if (!t.hidden) {
+                    t.classList.add("is-leaving");
+                }
+            });
+            swapTimer = setTimeout(swap, 240);
+        }
     }
 
-    function goTo(target) {
-        goal = target;
-        if (!raf) { lastT = performance.now(); raf = requestAnimationFrame(tick); }
-    }
-
-    function goToIndex(idx) {
-        var d = wrapDiff(idx, goal);
-        goTo(Math.round(goal + d));
-    }
-
-    function stop() {
-        if (raf) { cancelAnimationFrame(raf); raf = 0; }
-        vel = 0;
-    }
-
-    /* ---------- drag / swipe ---------- */
-    stage.addEventListener("pointerdown", function (e) {
-        if (e.pointerType === "mouse" && e.button !== 0) return;
-        dragging = true;
-        startX = lastX = e.clientX;
-        startProgress = progress;
-        tapCard = e.target.closest ? e.target.closest(".vx-gc-card") : null;
-        samples = [{ t: performance.now(), x: e.clientX }];
-        stop();
-        stage.classList.add("is-dragging");
-        try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+    filterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            applyFilter(btn.getAttribute("data-pf-filter"));
+        });
     });
 
-    stage.addEventListener("pointermove", function (e) {
-        if (!dragging) return;
-        var dx = e.clientX - lastX;
-        lastX = e.clientX;
-        progress += -dx / config.sens;
-        var now = performance.now();
-        samples.push({ t: now, x: e.clientX });
-        while (samples.length > 2 && now - samples[0].t > 110) samples.shift();
-        render();
-    });
+    /* ---------- Image viewer ---------- */
 
-    function endDrag(e, cancelled) {
-        if (!dragging) return;
-        dragging = false;
-        stage.classList.remove("is-dragging");
-        try { stage.releasePointerCapture(e.pointerId); } catch (err) {}
+    var lb = document.getElementById("vxPfLb");
+    if (lb) {
+        var stage = lb.querySelector("[data-lb-stage]");
+        var figure = lb.querySelector(".vx-pf-lb__figure");
+        var img = lb.querySelector("[data-lb-img]");
+        var titleEl = lb.querySelector("[data-lb-title]");
+        var descEl = lb.querySelector("[data-lb-desc]");
+        var curEl = lb.querySelector("[data-lb-current]");
+        var totEl = lb.querySelector("[data-lb-total]");
+        var btnPrev = lb.querySelector("[data-lb-prev]");
+        var btnNext = lb.querySelector("[data-lb-next]");
+        var btnClose = lb.querySelector("[data-lb-close]");
 
-        var totalDx = e.clientX - startX;
+        var list = [];
+        var index = 0;
+        var trigger = null;
+        var touchX = null;
+        var touchY = null;
+        var lastX = null;
+        var lastY = null;
+        var closeTimer = null;
 
-        /* Tap (barely moved): jump to the tapped card */
-        if (!cancelled && Math.abs(totalDx) < 6 && tapCard) {
-            var idx = cards.indexOf(tapCard);
-            if (idx > -1 && idx !== active) { goToIndex(idx); return; }
+        function visibleTiles() {
+            return tiles.filter(function (t) { return !t.hidden; });
         }
 
-        var v = 0;
-        if (samples.length > 1) {
-            var a = samples[0], b = samples[samples.length - 1];
-            var dt = (b.t - a.t) / 1000;
-            if (dt > 0.001) v = (b.x - a.x) / dt;           // px / second
+        function tileImage(tile) {
+            return tile.querySelector("[data-pf-img]");
         }
 
-        var shift = Math.round(-totalDx / config.dist + -v / config.velDiv);
-        shift = clamp(shift, -3, 3);
-        goTo(Math.round(startProgress) + shift);
-    }
+        function preload(i) {
+            if (list.length < 2) {
+                return;
+            }
+            var src = tileImage(list[i]).getAttribute("src");
+            var pre = new Image();
+            pre.src = src;
+        }
 
-    stage.addEventListener("pointerup", function (e) { endDrag(e, false); });
-    stage.addEventListener("pointercancel", function (e) { endDrag(e, true); });
-    stage.addEventListener("dragstart", function (e) { e.preventDefault(); });
+        function render() {
+            var tile = list[index];
+            var source = tileImage(tile);
+            var swapping = img.getAttribute("src") !== source.getAttribute("src");
+            if (swapping) {
+                img.classList.add("is-swapping");
+                img.onload = function () { img.classList.remove("is-swapping"); img.onload = null; };
+                img.src = source.getAttribute("src");
+            }
+            img.width = Number(source.getAttribute("width")) || 640;
+            img.height = Number(source.getAttribute("height")) || 960;
+            img.alt = source.getAttribute("alt") || "";
+            titleEl.textContent = source.getAttribute("data-title") || "";
+            descEl.textContent = source.getAttribute("data-desc") || "";
+            descEl.hidden = !source.getAttribute("data-desc");
+            curEl.textContent = String(index + 1);
+            totEl.textContent = String(list.length);
+            preload((index + 1) % list.length);
+            preload((index - 1 + list.length) % list.length);
+        }
 
-    /* ---------- manual changer: arrows, keyboard, thumbnails ---------- */
-    var prev = document.getElementById("vxGcPrev");
-    var next = document.getElementById("vxGcNext");
-    if (prev) prev.addEventListener("click", function () { goTo(Math.round(goal) - 1); });
-    if (next) next.addEventListener("click", function () { goTo(Math.round(goal) + 1); });
+        function step(dir) {
+            if (list.length < 2) {
+                return;
+            }
+            index = (index + dir + list.length) % list.length;
+            render();
+        }
 
-    stage.addEventListener("keydown", function (e) {
-        if (e.key === "ArrowLeft")  { e.preventDefault(); goTo(Math.round(goal) - 1); }
-        if (e.key === "ArrowRight") { e.preventDefault(); goTo(Math.round(goal) + 1); }
-    });
+        function lock(on) {
+            root.classList.toggle("vx-pf-locked", on);
+        }
 
-
-    /* Trackpad sideways scroll */
-    var wheelLock = 0;
-    stage.addEventListener("wheel", function (e) {
-        if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 12) {
-            e.preventDefault();
-            var now = Date.now();
-            if (now - wheelLock > 320) {
-                wheelLock = now;
-                goTo(Math.round(goal) + (e.deltaX > 0 ? 1 : -1));
+        function open(tile) {
+            list = visibleTiles();
+            index = Math.max(0, list.indexOf(tile));
+            trigger = tile.querySelector("[data-pf-open]");
+            img.removeAttribute("src");
+            render();
+            lock(true);
+            if (!lb.open) {
+                lb.showModal();
+            }
+            if (btnClose) {
+                btnClose.focus();
             }
         }
-    }, { passive: false });
 
-    window.addEventListener("resize", function () {
-        config = getConfig(window.innerWidth);
-        render();
-    });
+        function finish() {
+            if (closeTimer) {
+                clearTimeout(closeTimer);
+                closeTimer = null;
+            }
+            lb.classList.remove("is-closing");
+            // Release the scroll lock now: the native close event can arrive late
+            lock(false);
+            if (lb.open) {
+                lb.close();
+            }
+        }
 
-    render();
+        function close() {
+            if (!lb.open || lb.classList.contains("is-closing")) {
+                return;
+            }
+            if (reduced) {
+                finish();
+                return;
+            }
+            lb.classList.add("is-closing");
+            // Fallback: close even if the animation end event never arrives
+            closeTimer = setTimeout(finish, 420);
+        }
+
+        lb.addEventListener("animationend", function (e) {
+            if (e.target === lb && lb.classList.contains("is-closing")) {
+                finish();
+            }
+        });
+
+        lb.addEventListener("cancel", function (e) {
+            // Escape: play the closing motion, then close
+            e.preventDefault();
+            close();
+        });
+
+        lb.addEventListener("close", function () {
+            lock(false);
+            lb.classList.remove("is-closing");
+            if (trigger) {
+                trigger.focus({ preventScroll: true });
+            }
+        });
+
+        lb.addEventListener("keydown", function (e) {
+            if (e.key === "ArrowRight") {
+                e.preventDefault();
+                step(1);
+            } else if (e.key === "ArrowLeft") {
+                e.preventDefault();
+                step(-1);
+            }
+        });
+
+        // Click outside the photograph closes; clicks on the image or caption do not
+        lb.addEventListener("click", function (e) {
+            var t = e.target;
+            if (t === lb || t === stage || t === figure) {
+                close();
+            }
+        });
+
+        btnPrev.addEventListener("click", function () { step(-1); });
+        btnNext.addEventListener("click", function () { step(1); });
+        btnClose.addEventListener("click", close);
+
+        // Swipe on touch screens
+        stage.addEventListener("touchstart", function (e) {
+            if (e.touches.length !== 1) {
+                touchX = null;
+                return;
+            }
+            touchX = lastX = e.touches[0].clientX;
+            touchY = lastY = e.touches[0].clientY;
+        }, { passive: true });
+
+        stage.addEventListener("touchmove", function (e) {
+            if (touchX === null || !e.touches.length) {
+                return;
+            }
+            lastX = e.touches[0].clientX;
+            lastY = e.touches[0].clientY;
+        }, { passive: true });
+
+        stage.addEventListener("touchend", function (e) {
+            if (touchX === null) {
+                return;
+            }
+            var end = e.changedTouches && e.changedTouches.length ? e.changedTouches[0] : null;
+            var x = end ? end.clientX : lastX;
+            var y = end ? end.clientY : lastY;
+            var dx = x - touchX;
+            var dy = y - touchY;
+            touchX = null;
+            if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+                step(dx < 0 ? 1 : -1);
+            }
+        }, { passive: true });
+
+        // Open from any visible tile
+        grid.addEventListener("click", function (e) {
+            var btn = e.target.closest("[data-pf-open]");
+            if (!btn) {
+                return;
+            }
+            open(btn.closest("[data-pf-tile]"));
+        });
+
+        onDestroy(function () {
+            lock(false);
+            if (lb.open) {
+                lb.close();
+            }
+        });
+    }
+
+    /* ---------- Light drift on the framed photographs ---------- */
+
+    if (!reduced && VX.onScroll) {
+        var drifts = Array.prototype.slice.call(document.querySelectorAll(".vx-pf-par"));
+        var desktop = window.matchMedia("(min-width: 768px)");
+        var drift = function () {
+            var max = desktop.matches ? 0.08 : 0.04;
+            drifts.forEach(function (el) {
+                var box = el.parentElement;
+                var r = box.getBoundingClientRect();
+                if (r.bottom < 0 || r.top > window.innerHeight) {
+                    return;
+                }
+                var centre = (r.top + r.height / 2) - window.innerHeight / 2;
+                var p = Math.max(-1, Math.min(1, centre / (window.innerHeight / 2 + r.height / 2)));
+                el.style.transform = "translate3d(0," + (-p * max * r.height).toFixed(1) + "px,0)";
+            });
+        };
+        if (drifts.length) {
+            onDestroy(VX.onScroll(drift));
+        }
+    }
 })();

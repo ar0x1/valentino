@@ -1,0 +1,380 @@
+/* =========================================================
+   VALENTINO X · COMPONENTS
+   Eyebrows, rules, buttons and links, form fields, section
+   headers, media frames, image and text reveals, gallery tiles.
+   Depends on tokens.css and base.css.
+   ========================================================= */
+
+/* ---------- Eyebrows and folios ---------- */
+.vx-eyebrow,
+.vx-folio {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--vx-space-3);
+    margin: 0;
+    font-family: var(--vx-font-ui);
+    font-size: var(--vx-fs-eyebrow);
+    font-weight: 500;
+    letter-spacing: var(--vx-track-eyebrow);
+    text-transform: uppercase;
+    color: var(--vx-ash);
+}
+
+.vx-folio::after {
+    content: "";
+    width: 48px;
+    height: 1px;
+    background: var(--vx-hairline-strong);
+}
+
+/* ---------- Rules and dividers ---------- */
+.vx-rule {
+    height: 0;
+    margin: 0;
+    border: 0;
+    border-top: 1px solid var(--vx-hairline);
+}
+
+.vx-rule--strong {
+    border-top-color: var(--vx-hairline-strong);
+}
+
+/* ---------- Buttons ---------- */
+.vx-button {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--vx-space-3);
+    min-height: 52px;
+    padding: 16px 32px;
+    border: 1px solid transparent;
+    border-radius: 0;
+    font-family: var(--vx-font-ui);
+    font-size: var(--vx-fs-button);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: var(--vx-track-button);
+    text-align: center;
+    text-transform: uppercase;
+    transition: color var(--vx-dur-fast) var(--vx-ease-out),
+        border-color var(--vx-dur-fast) var(--vx-ease-out);
+}
+
+/* The fill wipes in from the left on hover and keyboard focus */
+.vx-button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--vx-dur-fast) var(--vx-ease-out);
+}
+
+.vx-button:hover::before,
+.vx-button:focus-visible::before {
+    transform: scaleX(1);
+}
+
+.vx-button:active {
+    transform: translateY(1px);
+}
+
+.vx-button--primary {
+    background: var(--vx-bone);
+    border-color: var(--vx-bone);
+    color: var(--vx-crystal);
+}
+
+.vx-button--primary::before {
+    background: var(--vx-mist);
+}
+
+.vx-button--primary:hover,
+.vx-button--primary:focus-visible {
+    color: var(--vx-crystal);
+    border-color: var(--vx-mist);
+}
+
+.vx-button--secondary {
+    background: transparent;
+    border-color: var(--vx-hairline-strong);
+    color: var(--vx-bone);
+}
+
+.vx-button--secondary::before {
+    background: var(--vx-bone);
+}
+
+.vx-button--secondary:hover,
+.vx-button--secondary:focus-visible {
+    color: var(--vx-crystal);
+    border-color: var(--vx-bone);
+}
+
+.vx-button[aria-disabled="true"],
+.vx-button:disabled {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+/* Text link: a bone line draws in under the label */
+.vx-link {
+    display: inline-block;
+    padding-block: 4px;
+    color: var(--vx-bone);
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: left bottom;
+    background-size: 0% 1px;
+    transition: background-size var(--vx-dur-fast) var(--vx-ease-out);
+}
+
+.vx-link:hover,
+.vx-link:focus-visible {
+    background-size: 100% 1px;
+}
+
+/* ---------- Form fields ---------- */
+.vx-field {
+    display: grid;
+    gap: var(--vx-space-2);
+    margin-bottom: var(--vx-space-6);
+}
+
+.vx-field__label {
+    font-size: var(--vx-fs-eyebrow);
+    font-weight: 500;
+    letter-spacing: var(--vx-track-eyebrow);
+    text-transform: uppercase;
+    color: var(--vx-ash);
+}
+
+.vx-field__control {
+    width: 100%;
+    padding: 14px 0;
+    border: 0;
+    border-bottom: 1px solid var(--vx-hairline-strong);
+    border-radius: 0;
+    background: transparent;
+    color: var(--vx-bone);
+    font-family: var(--vx-font-ui);
+    font-size: var(--vx-fs-body);
+    transition: border-color var(--vx-dur-fast) var(--vx-ease-out),
+        box-shadow var(--vx-dur-fast) var(--vx-ease-out);
+}
+
+textarea.vx-field__control {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.vx-field__control::placeholder {
+    color: var(--vx-ash);
+    opacity: 1;
+}
+
+.vx-field__control:hover {
+    border-bottom-color: var(--vx-mist);
+}
+
+.vx-field__control:focus {
+    outline: none;
+    border-bottom-color: var(--vx-bone);
+    box-shadow: 0 1px 0 0 var(--vx-bone);
+}
+
+.vx-field__control:focus-visible {
+    outline: 2px solid var(--vx-bone);
+    outline-offset: 4px;
+}
+
+.vx-field__control[aria-invalid="true"] {
+    border-bottom-color: var(--vx-bone);
+}
+
+.vx-field__error {
+    display: none;
+    font-size: var(--vx-fs-small);
+    color: var(--vx-bone);
+}
+
+.vx-field.is-invalid .vx-field__error {
+    display: block;
+}
+
+/* ---------- Section header ---------- */
+.vx-section-head {
+    display: grid;
+    gap: var(--vx-space-5);
+    margin-bottom: var(--vx-space-8);
+}
+
+.vx-section-head h2 {
+    max-width: 18ch;
+}
+
+.vx-section-head__lead {
+    max-width: 40ch;
+    color: var(--vx-mist);
+}
+
+@media (min-width: 1024px) {
+    .vx-section-head--split {
+        grid-template-columns: 5fr 7fr;
+        align-items: end;
+        column-gap: var(--vx-gutter);
+    }
+
+    .vx-section-head--split .vx-section-head__lead {
+        justify-self: end;
+    }
+}
+
+/* ---------- Media frames: the ratio is fixed on every viewport ---------- */
+.vx-frame {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: var(--vx-ratio, 4 / 5);
+    background: var(--vx-graphite);
+}
+
+.vx-frame--4x5 {
+    --vx-ratio: 4 / 5;
+}
+
+.vx-frame--1x1 {
+    --vx-ratio: 1 / 1;
+}
+
+.vx-frame--16x9 {
+    --vx-ratio: 16 / 9;
+}
+
+.vx-frame--9x16 {
+    --vx-ratio: 9 / 16;
+}
+
+.vx-frame > img,
+.vx-frame > video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ---------- Reveals (scroll, once) ---------- */
+.vx-js [data-vx-reveal]:not(.is-in) {
+    opacity: 0;
+    transform: translate(0, 24px);
+}
+
+.vx-js [data-vx-reveal] {
+    transition: opacity var(--vx-dur-base) var(--vx-ease-out) var(--vx-delay, 0ms),
+        transform var(--vx-dur-base) var(--vx-ease-out) var(--vx-delay, 0ms);
+}
+
+.vx-js [data-vx-reveal].is-in {
+    opacity: 1;
+    transform: none;
+}
+
+/* Mask reveal: the photograph opens from an inset, the image settles from a close crop */
+.vx-js [data-vx-reveal="mask"] {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(12% 8% 12% 8%);
+    transition: clip-path var(--vx-dur-slow) var(--vx-ease-inout) var(--vx-delay, 0ms);
+}
+
+.vx-js [data-vx-reveal="mask"].is-in {
+    clip-path: inset(0 0 0 0);
+}
+
+.vx-js [data-vx-reveal="mask"] > img {
+    transform: scale(1.12);
+    transition: transform 2.4s var(--vx-ease-out) var(--vx-delay, 0ms);
+}
+
+.vx-js [data-vx-reveal="mask"].is-in > img {
+    transform: scale(1);
+}
+
+/* ---------- Text entrance: headline words rise, once ---------- */
+.vx-word {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
+}
+
+.vx-word__inner {
+    display: inline-block;
+    transition: transform var(--vx-dur-base) var(--vx-ease-out);
+    transition-delay: calc(var(--vx-delay, 0ms) + var(--vx-i, 0) * var(--vx-stagger));
+}
+
+.vx-js [data-vx-split]:not(.is-in) .vx-word__inner {
+    transform: translate(0, 110%);
+}
+
+/* ---------- Gallery tile: hover and focus ---------- */
+.vx-tile {
+    position: relative;
+    overflow: hidden;
+    background: var(--vx-graphite);
+}
+
+.vx-tile > img {
+    transition: transform var(--vx-dur-slow) var(--vx-ease-out);
+}
+
+.vx-tile:hover > img,
+.vx-tile:focus-within > img {
+    transform: scale(1.04);
+}
+
+.vx-tile__caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: var(--vx-space-5);
+    background: linear-gradient(to top, rgba(10, 10, 11, 0.85), rgba(10, 10, 11, 0));
+    color: var(--vx-bone);
+    opacity: 0;
+    transform: translate(0, 12px);
+    transition: opacity var(--vx-dur-fast) var(--vx-ease-out), transform var(--vx-dur-fast) var(--vx-ease-out);
+}
+
+.vx-tile:hover .vx-tile__caption,
+.vx-tile:focus-within .vx-tile__caption {
+    opacity: 1;
+    transform: none;
+}
+
+/* Touch screens have no hover: captions stay visible */
+@media (hover: none) {
+    .vx-tile__caption {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ---------- Reduced motion: final states, no transitions ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .vx-js [data-vx-reveal],
+    .vx-js [data-vx-reveal="mask"] > img,
+    .vx-word__inner,
+    .vx-button::before,
+    .vx-link,
+    .vx-tile > img,
+    .vx-tile__caption {
+        transition: none !important;
+    }
+}

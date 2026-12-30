@@ -1,0 +1,92 @@
+/* =========================================================
+   VALENTINO X · MOTION STATES
+   The hidden and shown states for the attributes read by
+   js/foundation/motion.js. Each state applies only while
+   html.vx-js is set, so content is visible without JavaScript.
+   Reduced motion: every state resolves immediately.
+   ========================================================= */
+
+/* Stagger: direct children enter in sequence */
+.vx-js [data-vx-stagger]:not(.is-in) > * {
+    opacity: 0;
+    translate: 0 46px;
+}
+
+.vx-js [data-vx-stagger] > * {
+    transition: opacity var(--vx-dur-base) var(--vx-ease-out),
+        translate var(--vx-dur-base) var(--vx-ease-out);
+    transition-delay: calc(var(--vx-i, 0) * 120ms);
+}
+
+.vx-js [data-vx-stagger].is-in > * {
+    opacity: 1;
+    translate: 0 0;
+}
+
+/* Section hairline: draws across the top edge once */
+[data-vx-seen] {
+    position: relative;
+}
+
+[data-vx-seen]::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 8%;
+    right: 8%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--vx-bone) 50%, transparent);
+    opacity: 0.45;
+    transform: scaleX(0);
+    transform-origin: 50% 50%;
+    pointer-events: none;
+}
+
+.vx-js [data-vx-seen].is-in::before {
+    transform: scaleX(1);
+    transition: transform 1.6s var(--vx-ease-out);
+}
+
+/* Hero copy drift: the scroll bus sets --vx-scroll from 0 to 1 */
+[data-vx-drift] {
+    transform: translate3d(0, calc(var(--vx-scroll, 0) * -90px), 0);
+    opacity: calc(1 - var(--vx-scroll, 0) * 0.7);
+    will-change: transform, opacity;
+}
+
+/* Legacy .vx-reveal (inner pages) reads the same class as data-vx-reveal */
+.vx-reveal {
+    will-change: opacity, transform;
+}
+
+/* Magnetic buttons set the `translate` property, which stacks with hover transforms */
+[data-vx-magnetic],
+.vx-buttons a,
+.vx-center-btn a {
+    transition: translate 0.35s var(--vx-ease-out), transform 0.3s var(--vx-ease-out),
+        background-color 0.3s var(--vx-ease-out), color 0.3s var(--vx-ease-out);
+}
+
+/* ---------- Reduced motion: final states, no movement ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .vx-js [data-vx-stagger] > *,
+    .vx-js [data-vx-stagger]:not(.is-in) > *,
+    [data-vx-seen]::before,
+    .vx-js [data-vx-seen].is-in::before,
+    [data-vx-drift],
+    .vx-reveal,
+    [data-vx-magnetic],
+    .vx-buttons a,
+    .vx-center-btn a {
+        transition: none !important;
+        transform: none !important;
+        translate: none !important;
+        opacity: 1 !important;
+        will-change: auto;
+    }
+
+    .vx-js [data-vx-seen].is-in::before,
+    [data-vx-seen]::before {
+        transform: scaleX(1);
+    }
+}
