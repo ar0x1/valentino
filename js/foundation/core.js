@@ -123,13 +123,40 @@
             return;
         }
         el.classList.add("is-done");
+        try {
+            window.sessionStorage.setItem("vx-intro", "1");
+        } catch (err) {
+            // Storage is unavailable (private mode): the intro simply plays again next time
+        }
         window.setTimeout(remove, 1000);
+    }
+
+    /* The intro plays once per browser session. It is skipped on back and
+       forward navigation, for reduced motion, and on every later visit. */
+    var introSeen = false;
+    try {
+        introSeen = window.sessionStorage.getItem("vx-intro") === "1";
+    } catch (err) {
+        introSeen = false;
+    }
+    var backForward = false;
+    try {
+        var navEntry = window.performance.getEntriesByType("navigation")[0];
+        backForward = !!navEntry && navEntry.type === "back_forward";
+    } catch (err) {
+        backForward = false;
+    }
+    if (loader && (introSeen || backForward || VX.reduced)) {
+        if (loader.parentNode) {
+            loader.parentNode.removeChild(loader);
+        }
+        loader = null;
     }
 
     if (loader) {
         var startedAt = Date.now();
-        var MIN_MS = VX.reduced ? 0 : 2400;
-        var MAX_MS = VX.reduced ? 300 : 3000;
+        var MIN_MS = 900;
+        var MAX_MS = 1800;
         var pageLoaded = document.readyState === "complete";
         window.addEventListener("load", function () {
             pageLoaded = true;

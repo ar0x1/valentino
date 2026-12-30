@@ -65,6 +65,7 @@
     --vx-dur-fast: 0.4s;
     --vx-dur-base: 0.9s;
     --vx-dur-slow: 1.2s;
+    --vx-dur-page: 0.6s;                 /* every page transition, in and out */
     --vx-stagger: 60ms;
 
     /* Layers */

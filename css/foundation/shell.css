@@ -600,3 +600,21 @@ html.vx-menu-open {
         transition: none !important;
     }
 }
+
+/* Shared chrome: named so it stays still during page transitions */
+.vx-header {
+    view-transition-name: vx-header;
+}
+
+.vx-bb {
+    view-transition-name: vx-bar;
+}
+
+.vx-wa-btn {
+    view-transition-name: vx-wa;
+}
+
+/* Without JavaScript the opening loader never appears, so it cannot cover the page */
+html:not(.vx-js) .vx-loader {
+    display: none;
+}

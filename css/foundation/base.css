@@ -255,21 +255,56 @@ video {
     }
 }
 
-/* Page transition fallback, used when the browser has no View Transitions */
+/* Page transitions. One duration and one easing for every page.
+   Browsers with cross-document View Transitions: the outgoing page
+   lifts and fades, the incoming page is revealed from the top. The
+   header, booking bar and WhatsApp button are named, so they stay still
+   across the change. Browsers without it: a short fade (html.vx-leaving,
+   set by core.js) and then a normal navigation. */
 html.vx-leaving body {
     opacity: 0;
-    transition: opacity 0.3s var(--vx-ease-inout);
+    transition: opacity var(--vx-dur-fast) var(--vx-ease-inout);
 }
 
-/* Native cross-document transitions where supported */
 @view-transition {
     navigation: auto;
 }
 
-::view-transition-old(root),
+::view-transition-old(root) {
+    animation: vx-page-out var(--vx-dur-page) var(--vx-ease-inout) both;
+}
+
 ::view-transition-new(root) {
-    animation-duration: 0.5s;
-    animation-timing-function: var(--vx-ease-inout);
+    animation: vx-page-in var(--vx-dur-page) var(--vx-ease-out) both;
+}
+
+@keyframes vx-page-out {
+    from {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+    to {
+        opacity: 0;
+        transform: translate3d(0, -2%, 0);
+    }
+}
+
+@keyframes vx-page-in {
+    from {
+        opacity: 0;
+        clip-path: inset(6% 0 0 0);
+    }
+    to {
+        opacity: 1;
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+/* Native smooth scrolling for anchors and jumps. Only where motion is welcome. */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
 }
 
 /* Overflow prevention: sections and the footer clip their own overflow.
@@ -284,6 +319,12 @@ footer {
    frame at once, including legacy infinite loops. Specific rules in the
    foundation files still set the static state explicitly. */
 @media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(*),
+    ::view-transition-new(*),
+    ::view-transition-group(*) {
+        animation: none !important;
+    }
+
     *,
     *::before,
     *::after {
